@@ -25,10 +25,10 @@ jobs:
           npx cap add android
           npx cap sync android
           sed -i 's#</manifest>#<uses-permission android:name="android.permission.POST_NOTIFICATIONS"/></manifest>#' android/app/src/main/AndroidManifest.xml
+          bash add-homefiles.sh
       - name: Build APK
         run: cd android && chmod +x gradlew && ./gradlew assembleDebug
       - name: Publish APK
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: gh release create "v${{ github.run_number }}" android/app/build/outputs/apk/debug/app-debug.apk --title "build ${{ github.run_number }}" --notes "ติดตั้งไฟล์ app-debug.apk"
-        
