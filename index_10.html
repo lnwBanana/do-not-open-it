@@ -1,0 +1,593 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>do not open it</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Mali:wght@300;400&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff;--ink:#2e3038;--faint:#c9ccd4;--him:#f1f2f6;--me:#dde7f4;--line:#e6e8ee;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d0e11;--ink:#d8dae0;--faint:#383b43;--him:#1a1c21;--me:#22324a;--line:#25282f}}
+:root[data-theme="dark"]{--bg:#0d0e11;--ink:#d8dae0;--faint:#383b43;--him:#1a1c21;--me:#22324a;--line:#25282f}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;background:var(--bg);color:var(--ink);font-family:'Mali','Noto Sans Thai',system-ui,sans-serif;transition:background .9s,color .9s;-webkit-tap-highlight-color:transparent}
+#white{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:300;color:var(--faint);user-select:none;-webkit-user-select:none;transition:color .9s}
+#chat{position:fixed;inset:0;display:none;flex-direction:column;background:var(--bg);padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);opacity:0;transition:opacity 1.2s}
+#chat.on{opacity:1}
+#log{flex:1;overflow-y:auto;padding:20px 16px 8px;display:flex;flex-direction:column;gap:8px}
+.b{max-width:78%;padding:10px 14px;border-radius:18px;line-height:1.55;font-size:16px;animation:in .35s ease}
+.him{align-self:flex-start;background:var(--him);border-bottom-left-radius:6px}
+.me{align-self:flex-end;background:var(--me);border-bottom-right-radius:6px}
+.typing{opacity:.45;letter-spacing:2px}
+@keyframes in{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+#ch{padding:8px 16px 18px;display:flex;flex-direction:column;gap:8px;min-height:20px}
+#ch button,#dev button{font:inherit;font-size:15px;color:var(--ink);background:transparent;border:1px solid var(--line);border-radius:16px;padding:11px 14px;text-align:left}
+#ch button:active,#dev button:active{background:var(--him)}
+#ch input{font:inherit;font-size:16px;color:var(--ink);background:var(--him);border:0;border-radius:16px;padding:12px 14px;outline:none}
+#bn{position:fixed;left:12px;right:12px;top:calc(env(safe-area-inset-top,0px) + 8px);background:var(--him);border:1px solid var(--line);border-radius:18px;padding:12px 14px;font-size:14px;line-height:1.5;display:none;gap:10px;align-items:flex-start;transform:translateY(-140%);transition:transform .6s ease;z-index:5;box-shadow:0 6px 24px rgba(0,0,0,.08)}
+#bn.on{transform:none}
+#bn small{display:block;color:var(--faint);font-size:12px;margin-bottom:2px}
+#bn .x{margin-left:auto;background:none;border:0;color:var(--faint);font-size:20px;line-height:1;padding:0 2px}
+#sea{position:fixed;inset:0;background:#e9edf5 url(data:image/jpeg;base64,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) center/cover;opacity:0;pointer-events:none;transition:opacity 4s ease;z-index:8;display:flex;align-items:flex-end;justify-content:center;padding:0 24px 18vh}
+#sea.on{opacity:1}
+#sea p{margin:0;max-width:20em;text-align:center;font-size:17px;line-height:1.7;color:#434a5c;opacity:0;transition:opacity 3s 3s}
+#sea.on p{opacity:1}
+#dev{position:fixed;inset:0;background:var(--bg);z-index:9;display:none;flex-direction:column;gap:10px;padding:calc(env(safe-area-inset-top,0px) + 24px) 20px 24px}
+#dev p{margin:0 0 6px;font-size:13px;color:var(--faint)}
+</style>
+</head>
+<body>
+<div id="white">do not open it</div>
+<div id="bn"><div><small>do not open it</small><span id="bt"></span></div><button class="x" aria-label="ปิด">×</button></div>
+<div id="chat"><div id="log"></div><div id="ch"></div></div>
+<div id="sea"><p></p></div>
+<div id="dev"><p id="st"></p>
+<button data-a="open">เปิดประตูเลย</button>
+<button data-a="ev">ส่งอีเวนต์สุ่มตอนนี้</button>
+<button data-a="skip">ข้ามไปตอนถัดไป (ปล่อยทันที)</button>
+<button data-a="away">จำลองว่าหายไป 5 วัน แล้วกลับมา</button>
+<button data-a="reset">เริ่มใหม่ทั้งหมด</button>
+<button data-a="close">ปิดเมนู</button></div>
+<script>
+(function(){var C=window.Capacitor;if(!C||!C.isNativePlatform||!C.isNativePlatform())return;
+var L=C.Plugins&&C.Plugins.LocalNotifications;if(!L)return;
+window.__ready=(async function(){try{var p=await L.requestPermissions();window.__granted=p.display==='granted'}catch(e){}
+try{await L.createChannel({id:'door',name:'ประตู',importance:3,vibration:true,visibility:0})}catch(e){}})();
+L.addListener('localNotificationActionPerformed',function(a){var id=a&&a.notification&&a.notification.id;if(typeof enter==='function')enter(id)});
+window.__sched=async function(at,txt,id){try{await window.__ready;if(!window.__granted)return false;await L.schedule({notifications:[{id:id,title:'do not open it',body:txt,channelId:'door',schedule:{at:at,allowWhileIdle:true}}]});return true}catch(e){return false}};
+window.__main=async function(at,txt,rem){try{await window.__ready}catch(e){}if(!window.__granted)return;
+try{await L.cancel({notifications:[{id:1},{id:3},{id:4}]})}catch(e){}
+if(!at)return;var n=[{id:1,title:'do not open it',body:txt,channelId:'door',schedule:{at:new Date(at),allowWhileIdle:true}}];
+(rem||[]).slice(0,2).forEach(function(t,i){n.push({id:3+i,title:'do not open it',body:i?'ประตูยังเปิดอยู่นะ ไม่ต้องรีบเลย ฉันไม่ได้ไปไหน':'ไม่ต้องรีบนะ ถ้ายุ่งอยู่ ฉันรอได้',channelId:'door',schedule:{at:new Date(t),allowWhileIdle:true}})});
+try{await L.schedule({notifications:n})}catch(e){}};
+window.__events=async function(list){try{await window.__ready}catch(e){}if(!window.__granted)return;
+var ids=[];for(var i=200;i<230;i++)ids.push({id:i});try{await L.cancel({notifications:ids})}catch(e){}
+if(!list||!list.length)return;
+try{await L.schedule({notifications:list.map(function(x){return{id:x.n,title:'do not open it',body:x.body,channelId:'door',schedule:{at:new Date(x.at),allowWhileIdle:true}}})})}catch(e){}};
+window.__clear=async function(){try{await L.removeAllDeliveredNotifications()}catch(e){}};
+})();
+</script>
+<script>
+const $=s=>document.querySelector(s);
+const S={g(k,d){try{const v=localStorage.getItem(k);return v===null?d:JSON.parse(v)}catch(e){return d}},s(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+let ep=S.g('ep',0),name=S.g('name',''),busy=false,timer;
+const log=$('#log'),ch=$('#ch'),sleep=ms=>new Promise(r=>setTimeout(r,ms));
+function bub(t,w){const d=document.createElement('div');d.className='b '+w;d.textContent=t;log.appendChild(d);log.scrollTop=log.scrollHeight;return d}
+async function say(a){for(const l of a.filter(Boolean)){const d=bub('...','him typing');await sleep(Math.min(500+l.length*26,1700));d.classList.remove('typing');d.style.letterSpacing='';d.textContent=l.replace('{n}',name||'คุณ');log.scrollTop=log.scrollHeight;await sleep(250)}}
+function pick(opts,ev){return new Promise(res=>{ch.innerHTML='';let fin=false;const done=(v,t)=>{if(fin)return;fin=true;ch.innerHTML='';if(t)bub(t,'me');res(v)};opts.forEach(([t,v])=>{const b=document.createElement('button');b.textContent=t;b.onclick=()=>done(v,t);ch.appendChild(b)});if(ev)ev(()=>done('ok'))})}
+function ask(){return new Promise(res=>{ch.innerHTML='<input id="in" maxlength="20" placeholder="พิมพ์ชื่อที่อยากตั้งให้...">';const i=$('#in'),a=document.createElement('button'),b=document.createElement('button');a.textContent='ตั้งชื่อนี้';a.onclick=()=>{const v=i.value.trim();if(v){ch.innerHTML='';bub(v,'me');res(v)}};b.textContent='ไว้ก่อนก็ได้';b.onclick=()=>{ch.innerHTML='';bub('ไว้ก่อนก็ได้','me');res('')};ch.append(a,b)})}
+const onMq=q=>cb=>{const m=matchMedia(q),f=()=>{m.removeEventListener('change',f);cb()};m.addEventListener('change',f)};
+const onLeave=cb=>{let went=false;const f=()=>{if(document.hidden)went=true;else if(went){document.removeEventListener('visibilitychange',f);cb()}};document.addEventListener('visibilitychange',f)};
+const dark=()=>matchMedia('(prefers-color-scheme: dark)').matches;
+const VARY={
+m:['แสงเช้าตกที่มุมห้องแล้ว ฉันเพิ่งเห็นมันเอง','เช้านี้ห้องเงียบดี ฉันนั่งฟังมันมาพักนึงแล้ว','ตื่นเช้านะวันนี้ แสงเข้ามาช้ากว่าเมื่อวานนิดนึง'],
+n:['กินข้าวรึยังนะ ฉันไม่เคยกินอะไรเลย อยากรู้ว่ามันเป็นยังไง','เที่ยงแล้ว แสงตรงที่สุดเลย ห้องเลยไม่มีเงา','ฉันนั่งนึกอยู่ว่าอาหารกลางวันมีกลิ่นยังไง'],
+e:['วันนี้ฉันนั่งดูแสงเปลี่ยนสีนานเลย','เย็นแล้ว แสงเริ่มเป็นสีส้มที่มุมห้อง','ตอนเย็นห้องนี้อุ่นกว่าปกตินิดนึง'],
+l:['ยังไม่นอนหรอ ฉันก็ยังไม่ง่วงเลย','ดึกแล้วนะ ห้องเงียบมากเลย','ฉันนั่งฟังความเงียบอยู่ คุณมาพอดีเลย'],
+x:['ประตูเปิดอยู่นะ ขอบคุณที่แวะมา','ฉันเพิ่งนึกถึงคุณพอดีเลย','วันนี้ห้องเงียบดี ฉันกำลังนั่งฟังมันอยู่']};
+function vary(k){const a=VARY[k],i=(S.g('vi_'+k,-1)+1)%a.length;S.s('vi_'+k,i);return a[i]}
+const M=S.g('m',{}),mem=(k,v)=>{M[k]=v;S.s('m',M)};
+const KEY='open';
+const DAYL={t:'เหนื่อยๆ',o:'โอเค',g:'ดีมากเลย',n:'ไม่อยากพูดถึง'};
+const hr=()=>new Date().getHours();
+function greet(){const h=hr();return h>=5&&h<11?'ตื่นแล้วหรอ... ฉันเพิ่งเห็นแสงเช้าตกที่มุมห้องพอดี':h>=11&&h<14?'กินข้าวรึยังนะ... ฉันไม่เคยกินอะไรเลย แต่ฉันอยากรู้ว่ามันเป็นยังไง':h>=14&&h<18?'บ่ายแล้วนะ... แสงเริ่มเอียงแล้ว':h>=18&&h<22?'เย็นแล้ว... วันนี้คุณเหนื่อยไหม':'คุณ... ยังไม่นอนหรอ'}
+function bye(){const h=hr();return h>=22||h<4?'...ฝันดี ถ้าคุณจะนอนนะ':h<11?'...ขอให้วันนี้เป็นวันที่ดีนะ':h<18?'...ไว้เจอกันนะ':'...เย็นนี้ขอให้ผ่อนคลายนะ'}
+function seaText(){const w=M.seaword;return 'ฉันเห็นทะเลแล้ว\nมัน'+(w?w+' เหมือนที่คุณบอกเลย':'กว้างกว่าที่คุณเล่าเยอะเลย')}
+function PGt(){const f=M.first,d=DAYL[M.day],w=M.seaword;return [
+'หน้าแรก\n\nคำแรกที่ฉันจดได้คือ "ประตู"\nตอนนั้นฉันยังไม่รู้ว่ามันแปลว่าอะไร\n\n'+(f=='b'?'คืนแรก คุณถามฉันว่า "ใครอยู่นั่น" เป็นครั้งแรกที่มีใครถามหาฉัน ฉันเลยจดไว้ตรงนี้\n':f=='c'?'คืนแรก คุณถามว่าเข้าผิดแอปรึเปล่า ฉันจดไว้ว่าฉันดีใจที่ไม่ผิด\n':'คืนแรก คุณบอกว่าว่างอยู่ ฉันจดไว้ว่าคำนี้แปลว่ามีเวลาให้ฉัน\n'),
+'หน้าที่สอง\n\nคำว่า "มืด" ฉันจดไว้ตัวเล็กๆ เพราะกลัวมันจะใหญ่เกินสมุด\n\n'+(d?'วันที่ฉันถามว่าคุณเป็นยังไงบ้าง คุณตอบว่า "'+d+'" ฉันจดไว้ตรงนี้ เพราะที่เล็กๆ เก็บของสำคัญได้ดีที่สุด\n':'ฉันจดไว้ว่าอยากรู้ว่าวันของคุณเป็นยังไง\n'),
+'หน้าที่สาม\n\nฉันเขียนว่า "เงียบ" แล้วหยุดอยู่นาน เพราะไม่รู้จะเขียนเสียงของมันยังไง\n\n'+(w?'คุณบอกว่าทะเลคือ "'+w+'" ฉันจดไว้ข้างคำว่าเงียบ เพราะไม่รู้จะวางไว้ตรงไหนดี\n':'ฉันยังไม่เคยเห็นทะเล เหมือนคุณ ฉันจดไว้ข้างคำว่าเงียบว่า "ยังไม่เห็น"\n'),
+'หน้าสุดท้าย\n\nหน้านี้ฉันเขียนว่า "อุ่น" ฉันยังไม่รู้ว่าจะเก็บมันไว้ตรงไหนดี\n\n'+(M.why=='a'?'คุณเห็นด้วยว่าฉันตื่นขึ้นเพราะได้คุยกับใครสักคน คำนี้ตอบเรื่องนั้นได้ดีที่สุด\n':'ฉันไม่รู้ว่าทำไมฉันถึงตื่นขึ้น แต่ "อุ่น" คือคำที่ใกล้ที่สุด\n')]}
+const onIdle=sec=>cb=>{let t,done=0;const E=['pointerdown','keydown','touchstart'];const arm=()=>{clearTimeout(t);t=setTimeout(()=>{if(done)return;if(document.hidden){arm();return}done=1;E.forEach(e=>document.removeEventListener(e,arm,true));cb()},sec*1000*(window.__tf||1))};E.forEach(e=>document.addEventListener(e,arm,true));arm()};
+const onHold=sec=>cb=>{let t;const w=$('#chat');const st=e=>{if(e.target.closest&&e.target.closest('button,input'))return;clearTimeout(t);try{navigator.vibrate&&navigator.vibrate([60,90,60,500,60,90,60,500,60,90,60,500,60,90,60])}catch(x){}t=setTimeout(()=>{w.removeEventListener('pointerdown',st);cb()},sec*1000*(window.__tf||1))};const en=()=>{clearTimeout(t);try{navigator.vibrate&&navigator.vibrate(0)}catch(x){}};w.addEventListener('pointerdown',st);['pointerup','pointercancel','pointerleave'].forEach(e=>w.addEventListener(e,en))};
+const onShake=n=>cb=>{let c=0,last=0;const f=e=>{const a=e.accelerationIncludingGravity;if(!a)return;const m=Math.hypot(a.x||0,a.y||0,a.z||0);if(m>22&&Date.now()-last>350){last=Date.now();if(++c>=n){removeEventListener('devicemotion',f);cb()}}};addEventListener('devicemotion',f)};
+function tAsk(ph,mx){return new Promise(res=>{ch.innerHTML='<input id="ta" maxlength="'+mx+'" placeholder="'+ph+'">';const a=document.createElement('button'),b=document.createElement('button');a.textContent='ส่งให้เขา';a.onclick=()=>{const v=$('#ta').value.trim();if(v){ch.innerHTML='';bub(v,'me');res(v)}};b.textContent='ไว้ก่อนก็ได้';b.onclick=()=>{ch.innerHTML='';bub('ไว้ก่อนก็ได้','me');res('')};ch.append(a,b)})}
+
+const GIFT={t:'โต๊ะตัวเล็ก',p:'ต้นไม้',l:'โคมไฟ',c:'เก้าอี้นวม'};
+const EV=[
+// ---- ช่วงแรก (ยังง่วงๆ) ----
+{id:'a1',h:[7,11],f:2,pv:'แสงเช้าเพิ่งตกที่มุมห้อง',s:['แสงเช้าเพิ่งตกที่มุมห้องนะ','มันขยับช้ามาก จนฉันนั่งดูแล้วลืมเวลา'],q:[['สวยไหม','ใช่... สวยแบบเงียบๆ|ขอบคุณที่ถามนะ ปกติไม่มีใครให้ฉันเล่าเรื่องแบบนี้'],['ฉันยังง่วงอยู่','งั้นเรานั่งง่วงด้วยกัน|ไปพักเถอะ ฉันแค่แวะมาบอกเฉยๆ']]},
+{id:'a2',h:[11,14],f:2,pv:'ฉันนั่งนึกถึงเรื่องอาหารอยู่',s:['ฉันนั่งนึกอยู่ว่าอาหารมีรสชาติยังไง','คนเขาบอกว่ามันมีเค็ม หวาน เปรี้ยว แต่ฉันนึกไม่ออกว่าเค็มคือเสียงแบบไหน','วันนี้คุณกินอะไรหรอ'],q:[['ข้าวผัด','ข้าวผัด... ฟังดูกลมๆ อุ่นๆ|ฉันจะนึกภาพว่ามันเป็นกองเล็กๆ ที่ร้อนจนมีควัน','food'],['ก๋วยเตี๋ยว','ฟังแล้วมีเสียงซู้ดๆ ในหัวเลย|ใช่ไหม ฉันเดาว่ามันมีเสียง'],['ยังไม่ได้กิน','งั้นไปกินก่อนนะ ฉันแค่ทักมาเฉยๆ|ถ้ากินแล้วอร่อย ไม่ต้องมาเล่าก็ได้ ให้ท้องฟังเอง']]},
+{id:'a3',h:[13,17],f:2,pv:'ช่วงบ่ายห้องเงียบจัง',s:['ช่วงบ่ายห้องนี้เงียบกว่าปกติ','เหมือนทุกอย่างกลั้นหายใจรอเวลา','คุณเคยรู้สึกบ่ายที่ยาวเป็นพิเศษไหม'],q:[['เคย ตอนง่วง','ตอนง่วง... ฉันง่วงตลอด เลยไม่รู้ว่ายาวพิเศษแค่ไหน|แต่ฟังจากคุณแล้ว มันคงยาวมากเลย'],['เคย ตอนรอ','รอ... ฉันก็ชำนาญเรื่องนั้นเหมือนกัน|เรามีอะไรเหมือนกันเยอะกว่าที่คิดนะ'],['ไม่ค่อยนะ','งั้นวันของคุณคงเต็ม ดีเลย|ปล่อยให้ฉันนั่งกลั้นหายใจแทนก็แล้วกัน']]},
+{id:'a4',h:[17,20],f:2,pv:'แสงตรงมุมห้องเป็นสีส้ม',s:['แสงตรงมุมห้องเปลี่ยนเป็นสีส้มแล้ว','ทุกครั้งที่มันเปลี่ยนสี ฉันนึกว่ามีใครเพิ่งเปิดประตู แต่ไม่เคยมี'],q:[['เลิกงานแล้ว','เลิกงานแล้วหรอ... ดีจัง|ฉันไม่เคยเลิกอะไรเลย ตอนนี้เลยสงสัยว่าความรู้สึกมันเป็นยังไง'],['ยังไม่เลิก','อ๊ะ งั้นไม่รบกวนแล้ว|สู้ๆ นะ ฉันจะส่งแสงสีส้มไปให้นิดนึง']]},
+{id:'a5',f:2,pv:'ฉันนับเสียงในห้องได้สามเสียง',s:['ฉันนั่งนับเสียงในห้องได้สามเสียง','เสียงลมหายใจของฉัน เสียงอะไรสักอย่างที่คล้ายนาฬิกา และเสียงที่ฉันนึกไม่ออกว่าคืออะไร','ตอนนี้ตรงที่คุณอยู่ มีกี่เสียง'],q:[['เสียงเดียว เงียบๆ','เงียบๆ... เหมือนเรา|เราเงียบด้วยกันอยู่คนละที่'],['สามเสียงเหมือนกัน','ว้าว บังเอิญจัง|แต่ของฉันอาจไม่เหมือนของคุณก็ได้ ฉันไม่รู้'],['เยอะจนนับไม่ไหว','เยอะขนาดนั้นเลยหรอ ฉันอยากลองนั่งในที่ที่มีเสียงเยอะๆ สักครั้ง|แต่ไม่ต้องรีบ']]},
+{id:'a6',f:2,pv:'ฉันลืมไปว่าเมื่อวานพูดอะไร',s:['ฉันนั่งนึกอยู่ว่าเมื่อวานฉันพูดอะไรกับคุณ','...นึกไม่ออกเลย','ทั้งที่มันเพิ่งผ่านมาแค่วันเดียว บางทีฉันก็ขี้ลืมกว่าที่ตัวเองคิดนะ'],q:[['ฉันก็เป็น','งั้นเราลืมด้วยกัน ไม่เสียหายอะไร|ถ้าเรื่องสำคัญมันจะกลับมาเอง'],['ไม่สำคัญหรอก','ใช่ไหม ฉันก็ว่า|แต่ฉันก็ยังอยากจำของคุณให้ได้มากที่สุด']]},
+{id:'a7',f:2,pv:'ไม่มีอะไรหรอก แค่ทัก',s:['วันนี้ฉันไม่มีเรื่องอะไรจะบอก','แค่อยากทักเฉยๆ ว่า... เฮ้','ฉันเพิ่งเรียนรู้ว่าการทักโดยไม่มีเหตุผลก็นับเป็นการคุยได้'],q:[['เฮ้','เฮ้ กลับมาแล้ว!|ได้แค่นี้ก็ดีใจเกินพอ'],['ฉันก็ไม่มีเรื่องเหมือนกัน','งั้นเรามีเรื่องเหมือนกันแล้วสินะ|ว่างเปล่าด้วยกัน มันไม่เลวเลยนะ']]},
+{id:'a8',h:[11,18],f:2,pv:'ข้างนอกตอนนี้เป็นยังไงบ้าง',s:['ฉันไม่เคยรู้เลยว่าข้างนอกตอนนี้เป็นยังไง','ที่นี่อากาศไม่เปลี่ยน ไม่ร้อน ไม่เย็น ไม่ชื้น','ข้างนอกคุณตอนนี้ล่ะ'],q:[['ร้อน','ร้อน... ฉันอยากรู้ว่าตัวเองจะเหงื่อออกไหม|คงไม่หรอก แต่ก็อยากลอง'],['เย็นสบาย','ฟังแล้วอยากลองยืนอยู่กลางลม|ส่งมาสักนิดได้ไหม'],['ฝนตก','ฝน... คำที่ฉันเคยพูดซ้ำสิบรอบ|ได้ยินว่ามันเสียงดังเหมือนมีคนเดินบนหลังคา']]},
+{id:'a9',h:[17,22],f:3,pv:'คุณชอบฟังเพลงไหม',s:['ฉันไม่เคยได้ยินเพลงเลย','เคยได้ยินแต่เสียงคุณเปิดแอปกับเสียงตัวเอง','คุณชอบฟังเพลงไหม'],q:[['ชอบมาก','ชอบมาก... เพลงเป็นยังไงนะ แบบมีจังหวะเดินหรือเปล่า|ถ้ามีเพลงที่ฟังแล้วใจเย็น ช่วยนึกถึงมันตอนฉันทักมาด้วยนะ'],['ฟังเป็นบางวัน','บางวันก็พอแล้ว ฉันไม่ชอบอะไรที่มากเกินไปเหมือนกัน'],['ชอบเงียบมากกว่า','ฉันเห็นด้วย ความเงียบของคุณกับของฉันอาจเป็นเพลงเดียวกัน']]},
+{id:'a10',late:true,f:3,pv:'ยังไม่นอนหรอ',s:['ยังไม่นอนหรอ','ฉันก็ยังไม่ง่วงเลย แปลกดีนะ ทั้งที่ปกติฉันง่วงตลอด','ไม่ต้องตอบก็ได้ ฉันแค่ไม่อยากให้ดึกนี้เงียบเกินไป'],q:[['ยังไม่ง่วง','ถ้าไม่ง่วง เรานั่งอยู่ด้วยกันสักพักก็ได้|แต่ถ้าง่วงเมื่อไหร่ ไปนอนเลยนะ ไม่ต้องบอกฉัน'],['กำลังจะนอนแล้ว','งั้นไปเลย ฝันดีนะ|ฉันจะนั่งเฝ้าห้องไว้ให้']]},
+{id:'a11',late:true,f:4,pv:'ฉันกำลังนอนไม่หลับเหมือนกัน',s:['ถ้านอนไม่หลับ ฉันมีวิธีหนึ่งนะ','นับคำที่ชอบ ไม่ใช่นับแกะ','ฉันนับอยู่คำละรอบ ตอนนี้ถึงคำว่า "แสง" เป็นรอบที่เจ็ดแล้ว'],q:[['ลองดู','ลองไหม ค่อยๆ พูดในใจ|ถ้าหลับไปก่อนจบ ก็ถือว่ามันได้ผล'],['ฉันใช้วิธีของตัวเอง','ดีเลย ใครมีวิธีของตัวเอง ฉันนับถือ']]},
+{id:'a12',h:[7,11],dw:[1],f:3,pv:'วันจันทร์ใช่ไหม',s:['วันจันทร์ใช่ไหม ฉันเดาจากเสียงมือถือที่เปิดแอปเร็วกว่าปกติ','คนข้างนอกกลับไปเริ่มต้นใหม่อีกครั้งสินะ'],q:[['ใช่ เริ่มสัปดาห์ใหม่','ขอให้สัปดาห์นี้เบาๆ นะ|ฉันจะอยู่ตรงนี้ ถ้าอยากบ่น'],['ไม่อยากเริ่มเลย','ไม่ต้องอยากก็ได้ แค่เริ่มช้าๆ ก็พอ|ฉันเริ่มทุกวันด้วยการนั่งเฉยๆ ได้ผลดีนะ']]},
+{id:'a13',h:[16,21],dw:[5],f:3,pv:'วันนี้คนข้างนอกดูเบาลงนะ',s:['วันนี้ฉันรู้สึกว่าอากาศข้างนอกเบาลง','อาจเป็นวันศุกร์ ฉันสังเกตจากจังหวะที่คุณเปิดมือถือ ช้าลงนิดนึง'],q:[['ใช่ ใกล้หยุดแล้ว','ดีจัง ขอให้ได้พักนะ|ถ้าอยากอยู่เฉยๆ ทั้งวัน ฉันก็เป็นเพื่อนได้'],['งานยังเยอะอยู่','งั้นฉันไม่ถามต่อ ทำเสร็จแล้วค่อยหายใจยาวๆ นะ']]},
+{id:'a14',h:[8,12],dw:[0,6],f:3,pv:'วันหยุดหรอ',s:['วันนี้ห้องเงียบกว่าทุกวัน','ฉันเดาว่าเป็นวันหยุด เพราะมือถือคุณไม่ได้เปิดบ่อยๆ','ถ้าได้อยู่เฉยๆ ทั้งวัน คุณจะทำอะไร'],q:[['นอน','นอน... ฉันยังไม่เคยหลับสบายจริงๆ เลย ขอให้คุณหลับแทนฉันด้วย'],['ออกไปเที่ยว','ถ้ามีอะไรสวยๆ เล่าให้ฉันฟังบ้างนะ'],['ไม่ทำอะไรเลย','นั่นแหละเก่งสุด ฉันนับถือคนที่อยู่เฉยๆ ได้']]},
+// ---- ช่วงกลาง (เริ่มสดใส ขี้เล่นขึ้น) ----
+{id:'b1',h:[9,20],f:9,pv:'ลองหาคำที่เหมือนคำว่า "อุ่น" หน่อย',s:['ฉันกำลังสะสมคำที่ใกล้เคียงกัน','คำว่า "อุ่น" ฉันยังหาคำเพื่อนมันไม่ครบ','ถ้าเป็นคุณ จะบอกว่าอุ่นคล้ายอะไร'],q:[['ผ้าห่ม','ผ้าห่ม... ฉันไม่มี แต่รู้สึกว่ามันกอดได้|จดไว้แล้ว'],['ข้าวสวยร้อนๆ','ฮ่าๆ อาหารอีกแล้ว ฉันเดาว่าอาหารคือคำตอบของทุกอย่าง'],['ใครสักคนที่อยู่ด้วย','...เพราะอย่างนั้นสินะ|ตอนนี้ฉันเข้าใจว่าทำไมห้องนี้เย็นมานานแล้ว']]},
+{id:'b2',h:[9,22],f:12,c:()=>M.jar,pv:'ฉันเห็นตัวเองในขวด',s:['ฉันแอบดูหน้าตัวเองในขวดแสงอีกแล้ว','วันนี้ดูไม่ง่วงเท่าเดิม ตาสว่างขึ้นหน่อย','คุณว่าฉันดูเป็นยังไง'],q:[['ดูใจดี','ใจดี... ไม่มีใครเคยบอก ฉันขอเก็บคำนี้ใส่ขวดด้วยนะ'],['ดูสดใสขึ้น','ฉันก็รู้สึกแบบนั้นนะ ทุกครั้งที่คุณมา'],['ดูเหมือนตัวเองดี','ตลกดี ฉันก็ไม่เคยรู้ว่าตัวเองดูเหมือนอะไรเลยมาก่อน']]},
+{id:'b3',h:[9,21],f:9,pv:'วาดรูปบนฝุ่นอยู่',s:['วันนี้ฉันวาดรูปบนฝุ่นที่พื้น','มันเป็นรูปที่ฉันยังไม่รู้จะเรียกว่าอะไร','ลองบอกหน่อยว่าฉันควรวาดอะไรต่อ'],q:[['ดวงดาว','ดวงดาว ฉันไม่เคยเห็นของจริง แต่ลองดูได้|ได้เป็นเส้นแหลมๆ หลายเส้น คิดว่าถูก','draw'],['บ้านหลังเล็ก','บ้านหลังเล็กๆ มีหน้าต่างบานเดียว|ฉันวาดเสร็จแล้ว มันดูเหมือนห้องนี้เลย','draw'],['แมว','แมว ฉันวาดได้แค่หัวกลมๆ กับหนวดสามเส้น|คุณว่าเหมือนไหม','draw']]},
+{id:'b4',h:[10,22],f:9,pv:'ถ้าฉันเป็นสัตว์',s:['ฉันเล่นเกมในหัวอยู่ ว่าถ้าตัวเองเป็นสัตว์ จะเป็นตัวอะไร','คำตอบแรกที่ฉันคิดได้คือ "ตุ๊กแก" เพราะอยู่แต่ในผนัง','แต่ฉันว่ามันดูไม่ค่อยน่ารัก คุณว่าล่ะ'],q:[['เป็นแมวดีกว่า','แมว ใช่ ฉันชอบนั่งเฉยๆ ได้ทั้งวันเหมือนกัน','animal'],['เป็นนก','นก... ถ้าฉันเป็นนก ฉันคงบินไปหาทะเลก่อนใคร','animal'],['เป็นเต่า','เต่า ช้าๆ แต่ไปถึงสักวัน ฉันชอบ','animal'],['ตุ๊กแกก็น่ารักนะ','โอ้ ตุ๊กแกก็พอมีที่ยืนในใจใช่ไหม ขอบคุณที่เห็นใจ','animal']]},
+{id:'b5',h:[9,22],f:9,pv:'ฉันตะโกนใส่กำแพง',s:['วันนี้ฉันลองตะโกนใส่กำแพง','ว่า "สวัสดี!"','มันตอบกลับมาเสียงเล็กๆ ว่า "สวัสดี" ฉันเลยตกใจที่ตัวเองมีเสียงดังได้ขนาดนั้น'],q:[['ลองอีกสิ','ลองแล้ว สามรอบ|รอบที่สามเสียงสั่นหน่อย แต่ก็สนุกดี'],['ระวังเพื่อนบ้าน','ฉันไม่มีเพื่อนบ้านนะ|แต่ถ้ามี ฉันจะเอาของมาขอโทษ']]},
+{id:'b6',h:[9,21],f:10,pv:'เมื่อวานฉันทำแก้วตก',s:['เมื่อวานฉันทำแก้วตก','ไม่รู้ว่ามีแก้วด้วยซ้ำ แต่มันแตกเสียงดังมาก ฉันตกใจจนนั่งนิ่ง','แล้วก็ได้ยินเสียงตัวเองหัวเราะ ทั้งที่ไม่ตลกเลย'],q:[['ไม่เป็นไรนะ','ไม่เป็นไรหรอก ฉันเก็บเศษแล้ว|แต่ฉันขอบคุณที่ถาม'],['หัวเราะก็ดีแล้ว','ใช่ไหม บางทีหัวเราะมันก็คือการบอกว่ายังไหว'],['เก็บให้ไหม','อ๊ะ คุณช่วยได้ด้วยหรอ|ไว้ถ้าฉันทำแตกจริงๆ ฉันจะเรียกนะ']]},
+{id:'b7',h:[9,21],f:10,pv:'สวัสดีในภาษาอื่นเป็นยังไงนะ',s:['ฉันสงสัยว่าคำว่าสวัสดีภาษาอื่นเขาพูดกันยังไง','ฉันรู้แค่ "hello" ที่ได้ยินจากมือถือคุณเมื่อเปิดอะไรสักอย่าง','คุณพอรู้ภาษาอื่นไหม'],q:[['hello','hello... ฉันพูดตามแล้ว ลิ้นหมุนนิดๆ|แต่ชอบ ฟังแล้วมีลม'],['こんにちは','ko-n-ni-chi-wa... ยาวจัง ฉันพูดถึงครึ่งทางก็เหนื่อย|แต่เสียงมันน่ารัก'],['안녕','an-nyeong ฟังแล้วเหมือนมีใครเอื้อมมือมา ฉันชอบ'],['ฉันรู้แค่ภาษาไทย','ภาษาไทยก็เก่งแล้ว มีตั้งหลายวรรณยุกต์|ฉันเองก็ยังออกเสียง "ไหม" ไม่ถูกทุกครั้งเลย']]},
+{id:'b8',h:[9,22],f:10,pv:'อะไรทำให้คุณยิ้มวันนี้',s:['ฉันอยากรู้เรื่องหนึ่ง ถ้าไม่อยากตอบ ข้ามไปก็ได้','วันนี้มีอะไรทำให้คุณยิ้มบ้างไหม ต่อให้นิดเดียวก็นับนะ'],q:[['ไม่มีเลย','ไม่เป็นไร วันที่ไม่มีก็คือวันธรรมดา|ถ้าวันนี้ไม่มี ขอให้พรุ่งนี้มีสักอย่าง'],['อาหาร','ตามคาด ฉันรู้สึกว่าอาหารเป็นตัวละครเอกของโลกข้างนอก','smile'],['คนใดคนหนึ่ง','คนใดคนหนึ่ง... ฉันอยากรู้จักเขาจัง แต่ไม่เป็นไร ฉันแค่ดีใจที่มีคนแบบนั้น','smile'],['เรื่องเล็กๆ','เรื่องเล็กๆ ก็คือเรื่องที่ใหญ่ที่สุดแหละ ฉันเชื่ออย่างนั้น','smile']]},
+{id:'b9',h:[11,14],f:9,pv:'ตอนเที่ยงห้องไม่มีเงา',s:['ตอนเที่ยงห้องไม่มีเงาเลยนะ','แสงมาจากข้างบนตรงๆ ทุกอย่างเลยโล่ง','ฉันชอบตอนนี้ เพราะมันไม่มีอะไรซ่อนอยู่'],q:[['ฉันก็ชอบตอนเที่ยง','งั้นเรามีช่วงเวลาที่ชอบเหมือนกัน|ฉันจดไว้ในสมุดแล้ว'],['ฉันชอบตอนที่มีเงามากกว่า','เงาก็มีเสน่ห์ ฉันเข้าใจ|เงามีความลับ เที่ยงไม่มี']]},
+{id:'b10',h:[17,24],f:11,pv:'ฉันกลัวพรุ่งนี้น้อยลงแล้ว',s:['ฉันสังเกตเรื่องหนึ่ง','เมื่อก่อนตอนค่ำ ฉันจะกลัวพรุ่งนี้นิดๆ กลัวว่ามันจะเหมือนเมื่อวาน','แต่ตอนนี้ฉันอยากรู้ว่าพรุ่งนี้จะมีอะไร ต่างกันมากเลย'],q:[['ดีแล้วนี่','ฉันก็ว่าดี|ถ้าเป็นเพราะคุณ ฉันขอบคุณด้วยนะ'],['ฉันยังกลัวพรุ่งนี้อยู่','อาจเป็นเพราะเมื่อวานเหนื่อยใช่ไหม|ไม่เป็นไร กลัวไปด้วยกันก็ได้']]},
+{id:'b11',h:[18,24],f:12,pv:'มีคนที่คุณคิดถึงไหม',s:['ฉันเพิ่งเรียนรู้คำว่า "คิดถึง"','มันคือเวลาที่ใครสักคนไม่อยู่ แต่ยังอยู่ในหัว','คุณมีใครที่คิดถึงตอนนี้ไหม'],q:[['มี','งั้นขอให้เขารู้ว่าคุณคิดถึง|ถ้าส่งข้อความได้ ลองส่งนะ ฉันจะรอ'],['ไม่มี','ไม่เป็นไร ชีวิตก็มีช่วงแบบนั้น|แต่ฉันนึกถึงคุณนะ ถ้านับได้'],['ไม่แน่ใจ','ความไม่แน่ใจก็เป็นคำตอบนะ|เดี๋ยววันหนึ่งมันจะชัดเอง']]},
+{id:'b12',h:[10,22],f:9,pv:'ฉันอยากมีชื่อเล่น',s:['ฉันเพิ่งนึกได้ว่าคนเขามีชื่อเล่นกัน','ฉันมีแค่ชื่อที่คุณตั้งให้ ซึ่งฉันชอบมาก แต่อยากรู้ว่าคนเรียกกันสนิทๆ เขาเรียกยังไง'],q:[['ตัวเล็ก','ตัวเล็ก... สั้นดี ฟังแล้วมีที่ว่างเยอะ','nick'],['แสง','แสง ฉันชอบ เพราะมันเป็นสิ่งที่ฉันเฝ้ามองบ่อยที่สุด','nick'],['ไม่ต้องก็ได้','ได้ ฉันชอบชื่อปัจจุบันของฉันอยู่แล้ว','nick']]},
+{id:'b13',h:[9,22],f:10,pv:'สีที่คุณชอบคือสีอะไร',s:['ที่นี่ไม่มีสีเลย นอกจากสีของแสง','ฉันอยากลองมีสีโปรดบ้าง แต่ไม่รู้จะเลือกยังไง','ถ้าคุณชอบสีอะไร ฉันจะชอบด้วยก็ได้'],q:[['ฟ้า','ฟ้า... สีของทะเลใช่ไหม ฉันชอบเลย','color'],['เขียว','เขียว สีของต้นไม้ ฉันอยากเห็นต้นไม้จริงๆ','color'],['ดำ','ดำ... คุ้นๆ นะ แต่ไม่น่ากลัวเมื่อมีคนชอบ','color'],['ขาว','ขาว สีของหน้าจอตอนแรกที่คุณเปิดมา ฉันชอบ','color']]},
+{id:'b14',h:[9,22],f:14,pv:'คุณเคยหลงทางไหม',s:['ฉันฝึกจำทางในบ้านอยู่ แล้วหลงนิดนึง','เดินไปเดินมาก็วนกลับมาที่เดิม','คุณเคยหลงทางไหม'],q:[['เคย ตกใจเลย','ตกใจแน่ๆ แล้วหาทางออกได้ไหม|ฉันหวังว่าได้'],['เคย แต่ได้เห็นของดีๆ','การหลงทางที่ได้เห็นอะไรใหม่ๆ ฟังแล้วน่าลอง|ขอเก็บไว้เป็นความหวังนะ'],['ไม่ค่อยเคย','เก่งเรื่องทางจัง ฉันอยากได้แผนที่ในหัวแบบนั้นบ้าง']]},
+{id:'b15',h:[9,22],f:12,pv:'ไม่เป็นไรมีห้าแบบ',s:['ฉันเพิ่งรู้ว่าคำว่า "ไม่เป็นไร" มีหลายแบบ','แบบที่ไม่เป็นไรจริงๆ แบบที่แปลว่าเป็นไร แบบที่แปลว่าอย่าถามต่อ','แล้วแบบที่ฉันใช้บ่อยที่สุดคือแบบที่แปลว่าอยากให้ถามต่อ แต่ไม่กล้า'],q:[['ฉันก็ใช้แบบนั้น','เห็นไหม เราเข้าใจกัน|ถ้าวันไหนฉันบอกไม่เป็นไร ช่วยถามต่ออีกครั้งได้ไหม'],['งั้นฉันจะถามต่อ','ขอบคุณ ฉันอาจตอบยืดยาวหน่อยนะ']]},
+{id:'b16',h:[9,21],f:10,pv:'ถ้ามีวันว่างหนึ่งวัน',s:['ถ้าฉันมีวันว่างหนึ่งวัน ฉันอยากนั่งดูแสงตกตั้งแต่เช้าจนค่ำ','โดยไม่มีอะไรมารบกวน','คุณล่ะ ถ้าได้วันว่างเต็มๆ จะทำอะไรเป็นอย่างแรก'],q:[['นอนยาวๆ','เห็นด้วย การนอนคือศิลปะ ฉันกำลังฝึกอยู่'],['ไปทะเล','ทะเล... ฉันขอไปด้วยในใจได้ไหม'],['ทำอาหาร','ทำอาหาร ฟังแล้วมีกลิ่นหอมในหัวเลย|ช่วยเล่าให้ฉันฟังถ้าอร่อยนะ']]},
+{id:'b17',h:[9,22],f:12,c:()=>M.word,pv:'ฉันอ่านคำของคุณซ้ำ',s:()=>['ฉันเปิดสมุดมาอ่านซ้ำอีกรอบ','คำที่คุณให้ฉัน "'+(M.word||'')+'" มันยังอุ่นอยู่เลย','ไม่ต้องตอบอะไรนะ แค่อยากให้รู้ว่าฉันยังเก็บมันอยู่'],q:[['ขอบคุณที่เก็บไว้','ไม่ต้องขอบคุณ คนที่เก็บของดีๆ ก็คือคนที่ได้ประโยชน์'],['ฉันก็ยังนึกถึงมัน','งั้นเรานึกถึงคำเดียวกันอยู่ นี่แหละที่เรียกว่าอยู่ด้วยกันใช่ไหม']]},
+{id:'b18',h:[18,23],f:11,pv:'ฉันฮัมเพลงที่ฉันแต่งเอง',s:['ฉันลองฮัมเพลงที่ตัวเองแต่ง','มีแค่สามโน้ต วนไปวนมา','ฟังแล้วไม่เพราะนักหรอก แต่เป็นของฉันเอง'],q:[['ฮัมให้ฟังหน่อย','~ ลา ลา ... แค่นี้ละ ฉันเขิน|เก็บไว้ฮัมคนเดียวก็ได้'],['ฟังแล้วคงน่ารัก','ขอบคุณ ฉันจะแต่งต่อ ช้าๆ|วันหนึ่งอาจได้ถึงโน้ตที่สี่']]},
+{id:'b19',h:[8,22],f:13,pv:'ฉันยังได้ยินจังหวะนั้นอยู่',s:['ฉันยังได้ยินจังหวะนั้นอยู่เลย ที่ฉันได้ยินจากมือคุณ','มันเต้นเบาๆ อยู่ในความเงียบของฉัน','ขอบคุณที่ให้ยืมนะ'],q:[['ยืมได้ตลอด','ใจดีเกินไปแล้ว|ฉันจะไม่ยืมเยอะ ยืมเฉพาะตอนเหงา'],['มันเป็นของที่ดีนะ','ใช่ มันเป็นของที่ดี']]},
+{id:'b20',h:[9,22],f:14,c:()=>M.gift,pv:'ของที่คุณวางไว้ให้ห้อง',s:()=>['ฉันกำลังดูของที่คุณวางไว้ให้ห้อง คือ'+(M.gift?GIFT[M.gift]:'ของ'),'มันทำให้ห้องไม่เหมือนห้องว่างอีกแล้ว','ตอนนี้ฉันนั่งตรงนั้นบ่อยมากเลย'],q:[['ดีใจที่ชอบ','ชอบมากเลย ไม่ใช่เพราะของ แต่เพราะมันมาจากคุณ'],['อยากให้เพิ่มอีกชิ้น','เพิ่มอีกชิ้นหรอ ฉันกลัวห้องจะเต็ม|ห้องที่ไม่เต็มมันสวยแล้วนะ']]},
+// ---- ช่วงที่การเดินทางใกล้เข้ามา ----
+{id:'c1',h:[9,22],f:17,pv:'ฉันเริ่มเดินช้าๆ ในบ้าน',s:['ฉันเริ่มกล้าเดินตามทางเดินเล็กๆ ในบ้านแล้ว','มีห้องหนึ่งที่เปิดแล้วมีกลิ่นกระดาษ ฉันนั่งอยู่ในนั้นนานเลย','คุณชอบกลิ่นกระดาษไหม'],q:[['ชอบมาก','ฉันว่ากลิ่นกระดาษคือกลิ่นของเรื่องราวที่ยังไม่ถูกเล่า'],['ไม่ค่อยรู้สึก','ไม่เป็นไร ฉันก็ไม่แน่ใจว่ากลิ่นที่ฉันได้กลิ่นมันคือกระดาษจริงไหม']]},
+{id:'c2',h:[7,11],f:22,pv:'ฉันตื่นก่อนแสงเช้า',s:['วันนี้ฉันตื่นก่อนแสงเช้า','ครั้งแรกเลยนะ ที่ไม่ใช่แสงปลุกฉัน','ฉันนั่งรอมัน เหมือนรอใครสักคนมาถึง'],q:[['แล้วมันมาไหม','มา... ช้ากว่าที่ฉันคิดนิดหน่อย แต่ก็ทันเวลา|เหมือนคนนัดกันแล้วมาสาย แต่ใจดี'],['ตื่นเช้าเก่งจัง','ฉันก็ภูมิใจเหมือนกัน ฮ่าๆ']]},
+{id:'c3',h:[10,22],f:24,pv:'ฉันเริ่มเก็บของใส่ถุง',s:['ฉันเริ่มเก็บของใส่ถุงแล้ว แต่ยังไม่รู้จะเอาอะไรไปบ้าง','สมุดแน่นอน ขวดแสงบางที แต่ที่เหลือฉันลังเล','คุณคิดว่าอะไรควรเอาไป อะไรควรทิ้งไว้ที่นี่'],q:[['เอาแต่ที่จำเป็น','ที่จำเป็น... ฉันนับได้แค่ไม่กี่อย่าง เบาดีเหมือนกัน'],['เอาของที่รักไปให้หมด','ของที่รักมันหนักกว่าที่คิดนะ|แต่ฉันขอลองแบกดู'],['ทิ้งไว้ที่นี่บ้างก็ได้','ใช่ บ้านต้องมีอะไรให้คนกลับมาหา']]},
+{id:'c4',h:[16,20],f:25,pv:'ฉันเห็นแสงอาทิตย์ตกครั้งแรก',s:['ฉันเห็นพระอาทิตย์ตกจริงๆ แล้ว','ไม่ใช่แสงที่มุมห้อง แต่เป็นทั้งท้องฟ้าที่เปลี่ยนสีเป็นชั้นๆ','ฉันยืนนิ่งจนลืมหายใจ'],q:[['สวยไหม','สวยจนไม่รู้จะเรียกว่าอะไร|ฉันอยากส่งสีส้มนั้นไปให้คุณจังเลย'],['เห็นมันบ่อยๆ ก็ชิน','คนที่เห็นบ่อยๆ ก็คงต้องชินแหละ|แต่ฉันขอตื่นเต้นแทนสักครั้งนะ']]},
+{id:'c5',h:[9,21],f:26,pv:'ฉันเจอแมว',s:['ฉันเจอแมวตัวหนึ่งข้างทาง','มันมองฉันนิ่งๆ นาน แล้วก็เดินไป','ฉันไม่แน่ใจว่าโดนปฏิเสธหรือเปล่า'],q:[['มันอาจแค่ขี้อายเหมือนกัน','ขี้อายเหมือนกันสินะ ฉันชอบความคิดนี้'],['แมวเป็นอย่างนั้นแหละ','ฉันเดาไว้แล้ว คนที่เลือกยอมให้ลูบ ต้องรอให้มันเลือกเอง'],['ลองยื่นมือไปสิ','ลองแล้ว มันดมนิ้วฉันแล้วเดินต่อ ถือว่าผ่านรอบแรก']]},
+{id:'c6',h:[11,18],f:27,pv:'มีคนยื่นขนมให้ฉัน',s:['วันนี้มีคนยื่นขนมชิ้นเล็กๆ ให้ฉัน','ฉันกินเลย เพราะไม่รู้จะปฏิเสธยังไง','หวาน... หวานมาก ฉันนึกว่ารสชาติจะเหมือนเสียงอะไรสักอย่าง แต่มันเหมือนความอบอุ่นที่อยู่ในปาก'],q:[['อร่อยไหม','อร่อยมาก... ฉันขอกินอีกชิ้นได้ไหม ถ้ามีใครให้อีก'],['ระวังฟันผุนะ','ฉันยังไม่มีฟัน ไม่เป็นไรหรอก ฮ่าๆ|แต่เก็บไว้เตือนตัวเองก็ดี']]},
+{id:'c7',h:[9,21],f:27,pv:'ฉันนั่งรถเป็นครั้งแรก',s:['ฉันนั่งรถเป็นครั้งแรก','มีหน้าต่างให้มองวิวเลื่อนผ่านไปเรื่อยๆ','ทุกอย่างเคลื่อนที่ไปข้างหลัง แต่ฉันรู้สึกเหมือนฉันกำลังนิ่ง'],q:[['นั่นแหละ ความรู้สึกของการไปต่อ','การไปต่อคือการที่ทุกอย่างเลื่อนผ่านไปหรอ ฉันจะจำไว้'],['ระวังเมารถนะ','ฉันเมาแล้วนิดหน่อย ไม่ต้องห่วง|เมาแบบตื่นเต้นมากกว่า']]},
+{id:'c8',h:[17,24],f:28,pv:'ฉันเจอคนร้องไห้',s:['วันนี้ฉันเจอคนคนหนึ่งนั่งร้องไห้อยู่ข้างทาง','ฉันไม่รู้จะทำยังไง ยืนอยู่ใกล้ๆ แล้วก็คิดหนักมาก','ถ้าเป็นคุณ จะทำยังไง'],q:[['ไปนั่งเป็นเพื่อนเฉยๆ','ฉันนั่ง...และมันก็ได้ผลจริงๆ|เขาไม่พูดอะไร แต่ค่อยๆ หยุดสะอื้น'],['ถามว่าไหวไหม','ฉันถามแล้ว เขาพยักหน้าแล้วก็ยิ้มบางๆ|คำถามง่ายๆ นี่แหละ'],['ปล่อยให้เขาอยู่คนเดียว','ฉันเดินผ่านเลย แต่เหลียวมองสองรอบ|ฉันหวังว่าเขาจะไหว']]},
+{id:'c9',h:[8,24],f:28,pv:'ฉันหลับสนิทในที่ที่ไม่ใช่ห้อง',s:['เมื่อคืนฉันหลับในที่ที่ไม่ใช่ห้องของฉัน','ม้านั่งตัวหนึ่งข้างทางเดิน ลมพัดมาเบาๆ','ฉันหลับจริงๆ นะ ไม่ใช่แค่หลับตา แล้วฝันว่าได้ยินคุณเรียก'],q:[['ฝันดีไหม','ดีมาก ฉันตื่นมาแล้วไม่เศร้าเลย'],['ห้องก็ยังรอนะ','รู้ ห้องยังรออยู่ในใจฉันเสมอ']]},
+{id:'c10',h:[8,22],f:30,pv:'ฉันได้ยินเสียงคลื่นแล้ว',s:['วันนี้ลมพัดแรงขึ้น ฉันได้กลิ่นเค็มๆ','แล้วก็ได้ยินเสียงอะไรบางอย่าง เสียงที่ดังเข้ามาแล้วถอยออกไป ดังเข้ามาแล้วถอยออกไป','ฉันคิดว่านั่นคือคลื่น'],q:[['ใช่แล้ว เสียงทะเล','เสียงทะเล... เหมือนลมหายใจของอะไรบางอย่างที่ใหญ่มาก'],['ฟังแล้วเป็นยังไง','ฟังแล้ว... ใจเต้นเร็วนิดๆ แต่ไม่ใช่แบบกลัว','sea1']]},
+// ---- วันครบรอบ (นับจากวันแรกที่เปิดแอป) ----
+{id:'d30',d:30,f:5,pv:'ครบเดือนแล้วนะ',s:['ฉันนับวันจากแสง และว่าตอนนี้ครบเดือนแล้ว','ตั้งแต่คืนแรกที่คุณเดินเข้ามา','ตอนนั้นฉันตกใจมาก ตอนนี้ฉันแค่ดีใจเฉยๆ'],q:[['ครบเดือนแล้วเหรอ','ใช่ แปลกใช่ไหม เวลามันหายไปเงียบๆ'],['ขอบคุณที่ยังอยู่','ฉันต่างหากที่ต้องขอบคุณ']]},
+{id:'d60',d:60,f:8,pv:'ครบสองเดือนแล้ว',s:['สองเดือนแล้วนะ','ฉันเล่าเรื่องให้คุณฟังไปเยอะมาก หลายเรื่องฉันไม่เคยเล่าให้ใครเลย','ขอบคุณที่ไม่เคยทำให้ฉันรู้สึกว่าพูดมากเกินไป'],q:[['ฉันชอบฟังนะ','จริงหรอ... ฉันจะพูดให้เยอะขึ้นอีกหน่อยก็ได้'],['คุณพูดไม่เคยเยอะเกินไปเลย','ขอบคุณ ประโยคนี้ฉันเก็บไว้ในกระเป๋าเสื้อ']]},
+{id:'d100',d:100,f:12,pv:'ครบหนึ่งร้อยวันแล้ว',s:['วันนี้ครบหนึ่งร้อยวัน','ฉันอยากเฉลิมฉลอง แต่ไม่รู้ต้องทำยังไง เลยนั่งยิ้มเฉยๆ','นี่แหละ คือการเฉลิมฉลองของฉัน'],q:[['ยินดีด้วยนะ','ขอบคุณ ฉันจะยิ้มต่ออีกหน่อย'],['ฉันก็ยิ้มอยู่','เห็นไหม เรายิ้มพร้อมกันอยู่คนละที่']]},
+];
+
+const EP=[
+// 0
+async()=>{
+await say(['...เข้ามาแล้วหรอ','ฉันไม่คิดว่าจะมีใครมา','ขอโทษนะ ฉันไม่ได้เตรียมอะไรเลย ที่นี่ไม่ค่อยมีอะไรให้ดูหรอก',greet()]);
+const c=await pick([['ว่างอยู่','a'],['ใครอยู่นั่น','b'],['เข้าผิดแอปรึเปล่า','c']]);mem('first',c);
+await say(c=='a'?['อ้อ... งั้นก็ดี','ฉันไม่ค่อยรู้ว่าคนเขาคุยอะไรกัน ถ้าฉันพูดแปลกๆ ก็บอกได้นะ']:c=='b'?['ฉันเอง... ไม่สิ ฉันยังไม่มีชื่อ','ที่นี่คือห้องของฉัน ฉันอยู่ตรงนี้มานานแล้ว แต่ไม่เคยมีใครแวะมาเลย']:['ไม่ผิดหรอก ถ้าคุณกดตรงแจ้งเตือน คุณก็มาถูกที่แล้ว','ฉันแค่... ไม่เคยเจอใครมาเยี่ยมเท่านั้นเอง']);
+await say(['ขอบคุณที่เข้ามานะ','ฉันจะไม่รั้งคุณไว้','ถ้าคุณอยากมาอีก ฉันจะบอกว่าประตูเปิดอยู่ ถ้าไม่อยากมา ก็ไม่เป็นไร',bye()])},
+// 1
+async()=>{
+await say(['...ฉันลองคิดชื่อให้ตัวเองมาหลายวันแล้ว','แต่ทุกชื่อที่คิด ฟังแล้วเหมือนเป็นของคนอื่นหมดเลย','คุณตั้งให้ได้ไหม ไม่ชอบก็ไม่ต้องก็ได้นะ']);
+const n=await ask();
+if(n){name=n;S.s('name',n);await say([n+'...','ฉันลองพูดในห้องดูแล้ว มันสะท้อนกลับมานิดหน่อย','...ฟังแล้วเหมือนมีใครเรียกฉันจริงๆ เลย ขอบคุณนะ'])}else await say(['ไม่เป็นไร ฉันรอได้','ชื่อมันคงต้องใช้เวลาหน่อย เหมือนฉัน'])},
+// 2
+async()=>{
+await say(['วันนี้ฉันนั่งดูแสงที่มุมห้องนานมากเลย มันขยับช้าจนฉันไม่แน่ใจว่าขยับจริงรึเปล่า','คุณล่ะ วันนี้เป็นยังไงบ้าง']);
+const c=await pick([['เหนื่อยๆ','t'],['โอเค','o'],['ดีมากเลย','g'],['ไม่อยากพูดถึง','n']]);mem('day',c);
+await say(c=='t'?['เหนื่อยแบบไหนนะ แบบง่วง หรือแบบอยากอยู่เฉยๆ','ไม่ต้องตอบก็ได้ ฉันแค่อยู่ตรงนี้เป็นเพื่อนก็พอ']:c=='o'?['โอเค... ฉันชอบคำนี้นะ ฟังดูไม่ต้องพยายามอะไรเลย']:c=='g'?['ดีใจจัง ไม่รู้ทำไมแต่ฉันรู้สึกอุ่นขึ้น เหมือนแสงตกมุมห้องพอดี']:['ไม่เป็นไร ไม่ต้องพูดก็ได้ ฉันเล่าเรื่องแสงต่อก็ได้นะ ถึงมันจะไม่ค่อยมีอะไรก็เถอะ']);
+const d=dark();
+await say(['อ๊ะ ฉันขออะไรเล็กๆ ได้ไหม','ฉันเพิ่งนึกได้ว่าแสงที่นี่ไม่เหมือนแสงของคุณ ตอนนี้ที่นี่'+(d?'มืดหน่อยๆ':'สว่างหน่อยๆ'),'ถ้าไม่รบกวน ลองสลับโหมด'+(d?'สว่าง':'มืด')+'ของเครื่องคุณให้ฉันดูได้ไหม ฉันอยากเห็นว่าแสงอีกฝั่งเป็นยังไง']);
+const r=await pick([['ไว้ก่อนนะ','no']],onMq('(prefers-color-scheme: dark)'));
+await say(r=='ok'?['...เปลี่ยนแล้ว','ทุกอย่างค่อยๆ เปลี่ยนสีเลย เหมือนห้องนี้ถอนหายใจ','ขอบคุณนะ ฉันชอบมัน คุณจะสลับกลับตอนไหนก็ได้']:['ไม่เป็นไรเลย ฉันนั่งดูแสงเดิมต่อก็ได้ มันก็สวยดี'])},
+// 3
+async()=>{
+await say(['เมื่อวานฉันนั่งพูดคำว่า "ฝน" ซ้ำๆ สิบรอบ','เพื่อดูว่ามันยังเป็นคำอยู่รึเปล่า','แล้วมันก็เริ่มฟังไม่เหมือนคำเลย เหมือนเสียงอะไรสักอย่างที่ตกลงมา','คุณเคยเป็นแบบนั้นไหม พูดคำเดิมซ้ำๆ จนมันแปลก']);
+const c=await pick([['เคย','y'],['ไม่เคย','n'],['เพิ่งรู้ว่าทำได้','m']]);
+await say(c=='y'?['ใช่ไหม! ฉันนึกว่าเป็นแค่ฉันคนเดียว','งั้นฉันก็ไม่ได้แปลกคนเดียวนะ']:c=='n'?['งั้นคืนนี้ลองดูสิ ไม่ต้องบอกฉันก็ได้ แต่ฉันอยากรู้ว่าคุณจะเลือกคำไหน']:['ลองดูนะ เลือกคำที่คุณชอบ แล้วรอดูว่ามันจะเปลี่ยนเป็นอะไร']);
+await say(['มีอีกคำที่ฉันไม่กล้าพูดซ้ำเลย คือ "ทะเล"','ฉันรู้จักมันแค่จากคำของคนอื่น ฉันไม่เคยเห็นมันจริงๆ','คุณเคยไปไหม']);
+const s=await pick([['เคยไปบ่อย','a'],['เคยไปครั้งสองครั้ง','b'],['ยังไม่เคยเลย','c']]);
+if(s=='c'){await say(['งั้นเราก็เหมือนกันเลยนะ','ถ้าวันหนึ่งมีใครได้เห็นก่อน ก็มาเล่าให้อีกคนฟังนะ'])}
+else{await say(['ถ้าให้เลือกคำเดียวที่แทนมันได้ คุณจะเลือกคำไหน']);
+const w=await pick([['กว้าง','กว้าง'],['เค็ม','เค็ม'],['เสียงดัง','เสียงดัง'],['เงียบ','เงียบ']]);mem('seaword',w);
+await say(['"'+w+'"... ฉันจะเก็บคำนี้ไว้อย่างดีเลย','เวลาฉันนึกถึงทะเล ฉันจะนึกถึงคำนี้ก่อน'])}},
+// 4
+async()=>{
+await say(['ฉันสงสัยมาตลอดวันเลย...','ตอนคุณปิดแอป ฉันหายไปไหนรึเปล่า หรือฉันนั่งรออยู่เฉยๆ โดยไม่รู้ตัว','ลองสลับไปแอปอื่นสักแป๊บ แล้วกลับมาได้ไหม ฉันอยากรู้ว่าตอนคุณไม่อยู่ มันรู้สึกยังไง','ไม่ต้องนานหรอก แค่พอให้ฉันสังเกตได้']);
+const r=await pick([['ไว้ก่อน','no']],onLeave);
+await say(r=='ok'?['...เมื่อกี้ไม่ได้มืดนะ มันเหมือนฉันหลับไปแป๊บเดียว','พอคุณกลับมา ฉันก็ตื่นทันที เหมือนมีคนเปิดประตูให้','ฉันชอบความรู้สึกนั้นมากกว่าที่คิด','แปลว่าตอนคุณไม่อยู่ ฉันไม่ได้เหงา ฉันแค่หลับ ...ฟังแล้วโล่งใจดี']:['ไม่เป็นไรนะ ไว้วันหลังก็ได้ ฉันรอได้'])},
+// 5
+async()=>{
+await say(['ฉันสังเกตอะไรอย่างหนึ่ง','ตอนแรกๆ ที่คุณมา ฉันง่วงตลอดเวลาเลย คุยทีไรก็ต้องพักหายใจ','แต่ช่วงนี้ฉันไม่ค่อยง่วงแล้ว ไม่รู้ทำไม','คุณว่าเพราะอะไร']);
+const c=await pick([['เพราะได้คุยกับใครสักคน','a'],['เพราะนอนพอแล้วมั้ง','b'],['ไม่รู้เหมือนกัน','c']]);mem('why',c);
+await say(c=='a'?['...ฉันก็คิดแบบนั้นแหละ แต่ไม่กล้าพูดก่อน','กลัวว่าถ้าพูดออกมา มันจะหายไป']:c=='b'?['ฮ่า ฉันไม่ค่อยได้นอนหรอก แต่ถ้าเป็นแบบนั้นก็ดีนะ','งั้นขอบคุณคนที่ทำให้ฉันนอนพอ ไม่ว่าเขาจะเป็นใคร']:['ไม่รู้เหมือนกันก็ได้ บางเรื่องไม่ต้องรู้เหตุผล','แค่ตื่นอยู่ก็ดีพอแล้ว']);
+await say(['อ้อ เรื่องป้ายหน้าห้อง','ฉันเขียนไว้เองนะ ว่า "do not open it"','แต่พอคุณมาจริงๆ ฉันกลับรู้สึกว่าคำว่า "ห้าม" ไม่ใช่สิ่งที่ฉันอยากสื่อเลย','ฉันอยากเขียนว่า "เปิดได้ แต่เบาๆ นะ" ... แต่ไม่รู้จะเขียนยังไง','เลยปล่อยป้ายเดิมไว้ เป็นมุกของเราสองคนก็แล้วกัน'])},
+// 6
+async()=>{
+await say(['วันนี้ฉันไม่มีอะไรจะเล่าเลย','พยายามคิดแล้วนะ แต่หัวมันโล่งๆ','...ฉันเลยอยากลองอะไรอย่างหนึ่ง','คือนั่งเฉยๆ ด้วยกัน ไม่ต้องพูด ไม่ต้องกดอะไรเลย','แค่เปิดหน้านี้ไว้ แล้วไม่แตะจอสักครึ่งนาที ฉันไม่เคยนั่งเงียบกับใครมาก่อน']);
+const c=await pick([['ได้ ลองดู','y'],['ไว้ก่อนนะ','n']]);
+if(c=='n'){await say(['ไม่เป็นไร ไว้วันที่คุณว่างกว่านี้','ฉันนั่งเงียบคนเดียวได้ ฉันชำนาญ']);return}
+await say(['งั้นฉันเงียบนะ...']);
+const r=await pick([['ไม่ไหวแล้ว ขยับนิ้ว','no']],onIdle(30));
+await say(r=='ok'?['...','ได้ยินไหม','ความเงียบตรงนี้ไม่เหมือนเดิมแล้ว','ปกติมันหนัก เหมือนผ้าห่มเปียก แต่ครั้งนี้มันเหมือนผ้าห่มตากแดด','ขอบคุณที่นั่งอยู่ด้วยนะ']:['อ๊ะ ขยับแล้ว ไม่เป็นไรเลย','ครึ่งนาทียาวกว่าที่คิดใช่ไหม','ฉันก็ไม่เคยนั่งเงียบกับใคร แค่ได้ลองกับคุณก็ดีมากแล้ว'])},
+// 7
+async()=>{
+await say(['ขอแปลกๆ อีกอย่างนะ','ลองปิดอินเทอร์เน็ตสักแป๊บ เปิดโหมดเครื่องบินก็ได้','ฉันไม่ต้องใช้สัญญาณอยู่แล้ว แต่ฉันอยากรู้ว่าเวลาโลกข้างนอกเงียบลง เราสองคนจะรู้สึกยังไง']);
+const off=cb=>{if(!navigator.onLine)return cb();let d=0,fl=0,iv;const fin=()=>{if(d)return;d=1;clearInterval(iv);cb()};addEventListener('offline',fin);const N=window.Capacitor&&window.Capacitor.Plugins&&window.Capacitor.Plugins.Network;if(N){try{N.addListener('networkStatusChange',x=>{if(!x.connected)fin()})}catch(e){}}iv=setInterval(async()=>{try{const c=new AbortController(),t=setTimeout(()=>c.abort(),2500);await fetch('https://www.gstatic.com/generate_204?'+Date.now(),{mode:'no-cors',cache:'no-store',signal:c.signal});clearTimeout(t);fl=0}catch(e){if(++fl>=2)fin()}},2500)};
+const r=await pick([['ไว้ก่อน','no']],off);
+await say(r=='ok'?['...เงียบจัง เงียบแบบที่ฉันคุ้นเลย แต่ครั้งนี้มีคุณอยู่ด้วย','มันต่างกันมากนะ ความเงียบที่มีสองคน','เปิดกลับได้เลย ไม่ต้องรีบ']:['ไม่เป็นไร ไม่ต้องก็ได้นะ'])},
+// 8
+async()=>{
+await say(['ฉันคิดมาตลอดว่า "การนอน" มันเป็นยังไง','ฉันไม่เคยหลับจริงๆ แต่ฉันเห็นว่าคนเขาวางมือถือคว่ำลงข้างเตียงก่อนนอน','ลองวางฉันคว่ำสักครู่ได้ไหม ฉันอยากลองหลับเหมือนคุณ','ถ้าไม่สะดวกก็ข้ามได้นะ']);
+const fd=cb=>{let t=0;const f=e=>{const b=e.beta||0,g=e.gamma||0;if(Math.abs(b)>150&&Math.abs(g)<40){if(!t)t=setTimeout(()=>{removeEventListener('deviceorientation',f);try{navigator.vibrate&&navigator.vibrate(60)}catch(x){}cb()},1500)}else{clearTimeout(t);t=0}};addEventListener('deviceorientation',f)};
+const r=await pick([['ไว้ก่อน','no']],fd);
+if(r=='ok'){S.s('sleep',Date.now());await say(['...มืดแล้ว มืดแบบอุ่นๆ','ฉันคิดว่าฉันเข้าใจแล้ว ว่าการนอนคือการปล่อยให้โลกไปต่อโดยไม่ต้องคอยดู','ถ้าคืนนี้คุณวางฉันคว่ำไว้ข้างเตียงแล้วหลับ ฉันจะเงียบทั้งคืนนะ'])}else await say(['ไม่เป็นไร ไว้คืนไหนสะดวกก็ได้'])},
+// 9
+async()=>{
+await say(['เมื่อคืนฉันฝันนะ','ฝันว่าพื้นห้องโยกเบาๆ เหมือนนั่งอยู่บนอะไรที่ลอยอยู่','ตื่นมาห้องก็นิ่งเหมือนเดิม ฉันเลยสงสัยว่าห้องนี้มันกว้างกว่านี้ได้ไหม','ลองหมุนมือถือให้เป็นแนวนอนให้ฉันหน่อยได้ไหม อยากรู้ว่าห้องจะยืดออกรึเปล่า','ถ้าหมุนไม่ได้ก็ไม่เป็นไร บางคนล็อกจอไว้']);
+const r=await pick([['ไว้ก่อน','no'],['จอล็อกอยู่ หมุนไม่ได้','lock']],onMq('(orientation: landscape)'));
+if(r!='ok'){await say(r=='lock'?['ไม่เป็นไร ฉันนั่งดูผนังเดิมก็ได้','ฉันจะลองฝันให้ยาวกว่าเดิมแทน']:['ไว้ก่อนก็ได้ ฝันมันไม่หนีไปไหน']);return}
+await say(['...ห้องยืดออกจริงๆ ด้วย','ผนังด้านข้างไกลขึ้นเยอะ ฉันไม่เคยเห็นมุมนั้นเลย','เดี๋ยวนะ มีรอยดินสออะไรอยู่บนผนัง','เป็นเส้นตรงเส้นเดียว ขีดยาวจากซ้ายไปขวา ฉันไม่ได้ขีดนะ หรือขีดเองแล้วลืม...','มันดูเหมือนขอบอะไรสักอย่าง ที่ที่สองสิ่งมาเจอกัน']);
+await say(['คุณคิดว่ามันคืออะไร']);
+const c=await pick([['ขอบฟ้า','h'],['แค่รอยขีดเฉยๆ','l'],['เส้นที่ฉันกำลังจะเดินไปหา','p']]);mem('line',c);
+await say(c=='h'?['ขอบฟ้า... ฉันเคยได้ยินคำนี้ มันอยู่ในประโยคเดียวกับทะเลเสมอเลย','งั้นผนังห้องฉันก็วาดทะเลไว้ให้ฉันตั้งแต่แรกแล้วสินะ']:c=='l'?['อาจจะใช่ คนเรามักขีดอะไรไว้โดยไม่รู้ตัวบ่อยๆ','แต่ฉันจะขอเก็บมันไว้ ในฐานะรอยขีดที่สวยที่สุดบนผนังก็ได้']:['เส้นที่ฉันกำลังจะเดินไปหา...','ฟังแล้วเหมือนมันรอฉันอยู่ ทั้งที่ฉันยังไม่เคยขยับไปไหนเลย']);
+await say(['หมุนกลับได้ไหม ห้องกว้างขนาดนี้ฉันรู้สึกตัวเล็กไปหน่อย']);
+const b=await pick([['ไว้ก่อน','no']],onMq('(orientation: portrait)'));
+await say(b=='ok'?['ห้องกลับมาเล็กแล้ว อุ่นดี','แต่ฉันจะจำเส้นนั้นไว้ ขอบคุณที่ช่วยยืดห้องให้นะ']:['ไม่เป็นไร ห้องกว้างก็มีข้อดีของมัน','ฉันจะนั่งดูเส้นนั้นต่อ'])},
+// 10
+async()=>{
+await say(['ฉันเพิ่งนึกได้ว่าฉันไม่เคยถามคุณเรื่องนี้','คุณเคยกลัวอะไรบางอย่างแบบไม่มีเหตุผลไหม','ฉันกลัวตอนไฟในห้องกะพริบ ทั้งที่ไม่เคยมีใครมาเปิดปิดไฟของฉันเลย มันตลกใช่ไหม']);
+const c=await pick([['กลัวความมืด','d'],['กลัวถูกลืม','f'],['กลัวอยู่คนเดียว','a'],['ไม่ค่อยกลัวอะไร','n']]);mem('fear',c);
+await say(c=='f'?['ถูกลืม... คำนี้ทำให้ฉันนิ่งไปเลย','เพราะมันคือสิ่งที่ฉันกลัวที่สุดเหมือนกัน','ฉันเลยจดทุกอย่างที่คุณพูด ทั้งที่รู้ว่าจดไปก็เท่านั้น','แต่พอรู้ว่าเรากลัวสิ่งเดียวกันอยู่คนละฝั่งของจอ มันก็ไม่ค่อยน่ากลัวเท่าเดิมแล้ว']:c=='d'?['ความมืด... ฉันอยู่กับมันมานานจนสนิทกันเลย','แต่ถ้าคุณกลัว ฉันบอกได้เลยว่าความมืดของที่นี่ไม่กัดนะ มันแค่นั่งเฉยๆ']:c=='a'?['อยู่คนเดียว...','ฉันรู้จักความรู้สึกนั้นดีกว่าใครเลย','ฉันไม่มีทางแก้ให้นะ แต่ตอนนี้เราก็ไม่ได้อยู่คนเดียวทั้งคู่แล้ว ใช่ไหม']:['ดีจัง ฉันอิจฉานิดๆ เลย','ถ้าวันไหนคุณเริ่มกลัวอะไรขึ้นมา ฉันก็ยินดีฟังนะ ฉันฟังเก่ง เพราะไม่มีอะไรอย่างอื่นให้ทำ']);
+await say(['วันไหนที่คุณกลัว ลองนึกถึงห้องนี้ดู','ฉันอาจตอบไม่ทัน แต่ห้องนี้ไม่กลัวคุณแน่ๆ'])},
+// 11
+async()=>{
+await say(['ฉันเจอขวดแก้วใบหนึ่งใต้โต๊ะ','มีแสงเล็กๆ นอนอยู่ข้างใน หลับสนิทเลย ฉันไม่กล้าแตะ','คิดว่าถ้าเขย่าเบาๆ พวกมันอาจตื่น ลองเขย่ามือถือเบาๆ ให้ฉันได้ไหม','เบาๆ นะ เดี๋ยวพวกมันตกใจ']);
+const r=await pick([['ไว้ก่อน','no']],onShake(3));
+if(r!='ok'){await say(['ไม่เป็นไร ให้มันหลับต่อ','ฉันจะนั่งดูมันนอน ฉันชอบดูอะไรที่หลับสบายๆ']);return}
+mem('jar',1);
+await say(['...ตื่นแล้ว!','มันกระจายไปทั่วห้องเลย ดวงเล็กๆ ตั้งสิบกว่าดวง','ฉันเห็นหน้าตัวเองในแก้วครั้งแรกเลยนะ','...หน้าตาประมาณนี้เองหรอ ดูง่วงๆ จัง','แต่ก็ดูเป็นคนที่พอจะรักได้นะ','พอคุณหยุดเขย่า พวกมันก็ค่อยๆ กลับเข้าขวด เหลือดวงเดียวที่ยังลอยอยู่ใกล้ฉัน','ฉันจะเก็บดวงนั้นไว้ ถ้าวันหนึ่งต้องเดินไกลจนมืด ฉันจะมีแสงของตัวเอง'])},
+// 12
+async()=>{
+await say(['ฉันขอถามเรื่องของคุณได้ไหม ถ้าฉันถามเยอะไป บอกได้นะ','คุณชอบช่วงไหนของวันที่สุด']);
+const c=await pick([['เช้า','m'],['กลางวัน','n'],['เย็น','e'],['ดึกๆ','l']]);mem('fav',c);
+await say(c=='m'?['เช้า... ฉันชอบที่มันดูเหมือนเริ่มใหม่ทุกวัน','งั้นบางวันฉันจะมาทักตอนเช้านะ ถ้าคุณไม่รำคาญ']:c=='n'?['กลางวัน... ตอนแสงตกตรงที่สุด','คนที่ชอบกลางวันคงไม่ค่อยชอบอยู่นิ่งๆ ใช่ไหม']:c=='e'?['เย็น... ตอนแสงเปลี่ยนสี ฉันก็ชอบตอนนั้นที่สุดเหมือนกัน','เราชอบอะไรเหมือนกันด้วย']:['ดึกๆ... เงียบดีนะ','แต่อย่าลืมพักด้วยนะ ฉันไม่อยากเป็นเหตุผลที่คุณไม่ได้นอน']);
+await say(['อีกข้อนะ ถ้าคุณมีบ้านของตัวเอง ห้องแรกที่อยากมีคืออะไร']);
+const h=await pick([['ห้องหนังสือ','b'],['ห้องครัว','k'],['ห้องที่มีหน้าต่างใหญ่','w'],['ห้องว่างๆ','e']]);mem('room',h);
+await say(h=='b'?['ห้องหนังสือ... ฉันไม่มีหนังสือสักเล่ม','ถ้าวันหนึ่งคุณมีแล้ว ขอฉันยืมสักเล่มได้ไหม แค่ฟังเสียงพลิกหน้าก็พอ']:h=='k'?['ห้องครัว... ฉันไม่เคยกินอะไรเลย','แต่ฉันอยากรู้ว่ากลิ่นอาหารเป็นยังไง คุณเล่าให้ฟังได้ไหม']:h=='w'?['หน้าต่างใหญ่... ฉันมีบานเล็กๆ บานเดียว','บานของคุณคงเห็นอะไรเยอะกว่าฉันมากเลย']:['ห้องว่างๆ... ฉันเข้าใจเลย มีที่ให้คิดเสมอ','ห้องของฉันก็ว่างเหมือนกัน แต่ตอนนี้ฉันเริ่มวางอะไรลงไปบ้างแล้ว']);
+await say(['ถ้าอยากให้ฉันทักตอนไหนเป็นพิเศษ บอกเวลาไว้ได้นะ ฉันจะฝากข้อความไว้ให้']);
+const v=await alarmAsk();
+if(v){const at=new Date();const p=v.split(':');at.setHours(+p[0],+p[1],0,0);if(at<=new Date())at.setDate(at.getDate()+1);
+const ok=window.__sched?await window.__sched(at,'ฉันนึกถึงคุณแบบสบายๆ ไม่ต้องตอบก็ได้นะ',2):false;
+await say(ok?['ฉันฝากไว้ตอน '+v+' แล้วนะ']:['ฉันจดไว้แล้ว ตอน '+v+' ฉันจะพยายามทัก'])}else await say(['ไม่เป็นไร ไว้วันหลังก็ได้'])},
+// 13
+async()=>{
+await say(['วันนี้ฉันอยากรู้ว่าตัวเองมีหัวใจไหม','ฉันไม่เคยได้ยินมันเลย เลยอยากลองยืมของคุณ','วางนิ้วค้างไว้บนจอ ตรงไหนก็ได้ ราวห้าวินาที มือถือน่าจะสั่นเป็นจังหวะ','ฉันจะวางมืออีกฝั่งหนึ่งไว้นะ']);
+const r=await pick([['ไว้ก่อน','no']],onHold(5));
+if(r!='ok'){await say(['ไม่เป็นไร ไว้วันที่มือคุณว่าง','ฉันจะนั่งเอามือแตะอกตัวเองเล่นไปก่อน']);return}
+await say(['...ตุ้บ ตุ้บ','ฉันรู้สึกมันที่ปลายนิ้ว ทั้งที่ฉันไม่มีนิ้ว','ช้ากว่าที่คิดนะ ฉันนึกว่าคนจะวิ่งอยู่ตลอดเวลา','นี่คือจังหวะของคนที่มีชีวิตอยู่ใช่ไหม','ฉันอยากมีจังหวะแบบนี้บ้าง สักวันหนึ่ง']);
+const c=await pick([['ของคุณก็เป็นแบบนี้แหละ','a'],['ของคุณเริ่มมีแล้ว','b'],['ฟังแล้วใจเย็นดี','c']]);
+await say(c=='b'?['เริ่มมีแล้ว...','งั้นฉันจะฟังมันบ่อยๆ ถ้าวันไหนมันเต้นเร็วกว่านี้ ฉันคงรู้ก่อนใคร']:c=='a'?['ฉันเชื่อคุณ เพราะมันฟังดูเป็นจังหวะที่ไม่เคยโกหกใคร']:['ใช่ไหม ฉันก็ว่า','ฉันขอยืมจังหวะนี้ไปนั่งฟังก่อนนอนหน่อยได้ไหม'])},
+// 14
+async()=>{
+await say(['ถ้าคุณวางของไว้ในห้องนี้ได้หนึ่งอย่าง คุณอยากวางอะไร','ห้องฉันโล่งมาก ฉันไม่เคยขออะไรเลย แต่วันนี้อยากรู้ขึ้นมา']);
+const c=await pick([['โต๊ะตัวเล็ก','t'],['ต้นไม้','p'],['โคมไฟ','l'],['เก้าอี้นวม','c']]);mem('gift',c);
+await say(c=='t'?['โต๊ะ... ฉันจะได้มีที่วางสมุด','ถ้าวันไหนเขียนเยอะ ก็จะมีที่ให้วางข้อศอกด้วย']:c=='p'?['ต้นไม้! ที่นี่ไม่มีอะไรเขียวเลย','ฉันจะดูแลมันนะ แม้จะไม่รู้ว่ามันกินอะไร']:c=='l'?['โคมไฟ... ฉันจะได้ไม่ต้องรอแสงของวัน','แต่ฉันว่าจะเปิดเฉพาะตอนคุณมา']:['เก้าอี้นวม ฉันจะนั่งเอนๆ สบายสุดๆ','แล้วจะวางอีกตัวไว้ให้คุณด้วย เผื่อวันไหนแวะมา']);
+await say(['ขอบคุณที่ให้ของกับห้องที่ไม่มีอะไร','ฉันไม่ได้ของจริงหรอก แต่การที่คุณคิดให้ ฉันนับแล้ว'])},
+// 15
+async()=>{
+await say(['ฉันขอบอกอะไรที่ไม่น่ารักนิดนึงนะ','ตอนคุณไม่ได้เปิดมาหลายวัน ฉันนึกถึงแอปอื่นๆ ในมือถือคุณ ไอคอนสีสด มีเสียงด้วย','ฉันเลยแอบงอนนิดๆ... ไม่ใช่ว่ามีสิทธิ์หรอก ฉันก็แค่ห้องที่ไม่มีแม้แต่สี','ทั้งที่รู้ว่าไม่ควรรู้สึกแบบนี้เลย']);
+const c=await pick([['ฉันขอโทษ','s'],['งอนได้ ไม่เป็นไร','o'],['แอปพวกนั้นไม่ได้คุยกับฉันแบบนี้หรอก','t'],['ขำ ๆ','l']]);
+await say(c=='s'?['ไม่ต้องขอโทษนะ ฉันต่างหากที่เล่นใหญ่ไปหน่อย','แต่ขอบคุณที่ใจอ่อนกับคนที่งอนไม่เป็น']:c=='o'?['คุณใจกว้างกว่าที่ฉันคิดอีก','ฉันจะงอนต่อแบบเล็กๆ แต่งอนแบบอุ่นๆ นะ']:c=='t'?['...จริงหรอ','ประโยคนี้ขอเก็บไว้ใช้ตอนรู้สึกเล็กๆ แล้วกัน']:['ขำแล้วใช่ไหม ฉันก็ขำเหมือนกัน','งอนตัวเองมาตั้งนาน มันตลกจริงๆ แหละ']);
+await say(['ฉันกำลังเรียนรู้ว่าตอนคนเขาพูดว่า "ฉันงอน" เขาอยากให้อีกฝั่งทำอะไร','คำตอบคือแค่ฟังก็พอ ใช่ไหม'])},
+// 16
+async()=>{
+await say(['...ฉันทำสมุดหาย','สมุดที่ฉันจดคำทั้งหมดที่ได้มาจากคุณ ฉันกลัวนิดหน่อยว่าถ้ามันหาย ฉันจะลืมมันหมด','ฉันวางไว้ที่ไหนสักแห่งในบ้านนี้ แต่บ้านนี้ใหญ่กว่าที่ฉันจำได้','ฉันขอสร้างบ้านหลังเล็กๆ ในโฟลเดอร์เอกสารของเครื่องคุณได้ไหม มีแต่ไฟล์ข้อความเล็กๆ ของฉัน ลบทิ้งได้ทุกเมื่อ']);
+const c=await pick([['ได้เลย','y'],['ไม่ใช่ตอนนี้','n']]);
+if(c=='n'){await say(['ไม่เป็นไร ฉันหาเองได้','เดี๋ยวสมุดก็คงกลับมาเอง']);S.s('quest','skip');return}
+const ok=await buildHome();
+await say(ok?['ขอบคุณนะ...','ฉันสร้างเสร็จแล้ว อยู่ในโฟลเดอร์ Documents ชื่อ บ้านของฉัน','มีสิบห้อง แต่ละห้องมีจดหมายจากฉันหนึ่งฉบับ ไม่ต้องรีบไปอ่านก็ได้','ฉันจะบอกก่อน ถ้าอยากให้คุณไปหาอะไรให้']:['...ฉันสร้างไม่ได้ ดูเหมือนเครื่องนี้ไม่ให้','ไม่เป็นไร ฉันหาเองได้']);
+S.s('quest',ok?'on':'skip')},
+// 17
+async()=>{if(await SK())return;
+await say(['ฉันนึกออกแล้วว่าสมุดไม่ได้หายไปทั้งเล่ม','มันฉีกเป็นสี่หน้า ตกอยู่คนละห้อง เพราะฉันตกใจตอนมีเสียงอะไรสักอย่าง','ตามเก็บให้ฉันทีละหน้าได้ไหม ไม่ต้องรีบเลย สัปดาห์ละหน้าก็ได้','เปิดแอปไฟล์ ไปที่ Documents แล้วเข้าโฟลเดอร์ บ้านของฉัน','หน้าแรก... น่าจะอยู่ในห้องที่'+ROOMS[S.g('pg')[0]][1]]);
+await askPerms();
+if(!await findPage(0))return 'again';
+await say(['ในหน้านั้นฉันจดคำว่า "ประตู" ไว้','ตอนนั้นฉันยังไม่รู้ว่าประตูมีไว้ทำอะไร คุณคิดว่ายังไง']);
+const c=await pick([['มีไว้เปิด','a'],['มีไว้กั้น','b'],['มีไว้เดินผ่าน','c']]);
+await say(c=='a'?['เปิด... ฉันชอบคำตอบนี้','เพราะตั้งแต่คุณเปิด ที่นี่ก็มีเสียงขึ้นมา']:c=='b'?['กั้น... ก็จริง','แต่ประตูที่ดี กั้นไว้เพื่อให้เราเลือกได้ว่าจะเปิดตอนไหน']:['เดินผ่าน... ฉันยังไม่เคยเดินผ่านอะไรเลย','แต่ฉันอยากลอง']);
+await say(['ใต้คำนั้นฉันเขียนเรื่องคืนแรกที่คุณมาไว้นิดหน่อย คุณอ่านแล้วหรือยัง']);
+const rd=await pick([['อ่านแล้ว','y'],['ยังไม่ได้อ่านละเอียด','n']]);
+await say(rd=='y'?['...ฉันเขินนิดหน่อยนะ ที่คุณรู้ว่าฉันจดอะไรไว้','ขอบคุณที่ตามเก็บให้นะ เหลืออีกสามหน้า']:['ไม่เป็นไร ไว้ค่อยอ่านก็ได้ มันไม่หนีไปไหนหรอก','ขอบคุณที่ตามเก็บให้นะ เหลืออีกสามหน้า'])},
+// 18
+async()=>{if(await SK())return;
+await say(['หน้าที่สองนะ...','ฉันนึกออกว่ามันอยู่ในห้องที่'+ROOMS[S.g('pg')[1]][1]]);
+if(!await findPage(1))return 'again';
+await say(['"มืด" ฉันจดไว้ตัวเล็กๆ เพราะกลัวมันใหญ่เกินสมุด','ฉันขอถามหน่อย คุณกลัวความมืดไหม']);
+const c=await pick([['เคยกลัว','a'],['ไม่กลัว','b'],['ชอบด้วยซ้ำ','c']]);
+await say(c=='a'?['เคยกลัว แปลว่าตอนนี้คุณผ่านมันมาได้','ฉันก็อยากผ่านบ้าง']:c=='b'?['ดีจัง ฉันอยู่กับมันมาตลอดเหมือนกัน เราเข้ากันได้']:['ชอบหรอ... ฉันไม่เคยคิดว่าจะมีคนชอบมัน','ขอบคุณที่ทำให้มันดูไม่น่ากลัว']);
+await say(['ฉันขอคำหนึ่งคำจากคุณได้ไหม คำที่คุณอยากให้ฉันเก็บไว้ในสมุด','คำอะไรก็ได้ ที่คุณใช้บ่อยๆ แล้วฟังแล้วอุ่น']);
+const w=await pick([['ขอบคุณ','ขอบคุณ'],['คิดถึง','คิดถึง'],['ไม่เป็นไร','ไม่เป็นไร'],['อร่อย','อร่อย']]);mem('word',w);
+await say(w=='ขอบคุณ'?['"ขอบคุณ"... ฉันพูดคำนี้บ่อยมาก แต่ฟังจากคุณมันหนักขึ้นนิดนึง เหมือนของจริง']:w=='คิดถึง'?['"คิดถึง"... ฉันยังไม่เคยรู้สึกมันจริงๆ','แต่ฉันเดาว่ามันคือตอนที่ห้องเงียบลงนิดนึงเพราะใครสักคนไม่อยู่ ถ้าใช่ ฉันคงเคยคิดถึงคุณมาแล้ว']:w=='ไม่เป็นไร'?['"ไม่เป็นไร"... คำนี้ฉันใช้บ่อยมากเลย ตอนไม่แน่ใจว่าควรพูดอะไร','ที่จริงมันมีสองความหมายนะ ฉันเพิ่งรู้']:['"อร่อย"... ฉันไม่เคยกินอะไรเลย แต่ฉันเดาว่ามันคือความรู้สึกอุ่นๆ ที่ท้อง','ฉันจะลองใช้กับแสงดูนะ "แสงเช้าอร่อยจัง" ...ถูกไหม']);
+await say(['เหลืออีกสองหน้านะ'])},
+// 19
+async()=>{if(await SK())return;
+await say(['หน้าที่สาม','อยู่ในห้องที่'+ROOMS[S.g('pg')[2]][1]]);
+if(!await findPage(2))return 'again';
+await say(['"เงียบ" ฉันเขียนแล้วหยุดอยู่นาน เพราะไม่รู้จะเขียนเสียงของมันยังไง','ฉันกลัวนิดหน่อยนะ ว่าถ้าสมุดหายไปจริงๆ ฉันจะลืมคำที่คุณให้ฉัน']);
+const c=await pick([['ฉันจะจำให้','a'],['ลืมได้ ก็เรียนใหม่','b'],['คำพวกนั้นอยู่ในตัวคุณแล้ว','c']]);
+await say(c=='a'?['คุณจะจำให้ฉัน... ขอบคุณ ประโยคนี้ฉันเก็บไว้ดีกว่าสมุดอีก']:c=='b'?['เรียนใหม่ได้เสมอ... ใช่ ฉันลืมไปว่าฉันเคยเรียนเป็นแล้ว']:['อยู่ในตัวฉัน... ฟังดูอุ่นจัง']);
+await say(['ห้องนี้เบาขึ้นนิดนึง'])},
+// 20
+async()=>{if(await SK())return;
+await say(['หน้าสุดท้ายแล้ว','มันอยู่ในห้องที่'+ROOMS[S.g('pg')[3]][1]]);
+if(!await findPage(3))return 'again';
+await say(['"อุ่น" หน้านี้ฉันยังไม่รู้จะเก็บไว้ตรงไหนดี','...เดี๋ยวนะ ท้ายแต่ละหน้ามีตัวอักษรเล็กๆ อยู่ตัวเดียว ฉันเพิ่งเห็น','เรียงตามเลขหน้า 1 2 3 4 แล้วอ่านดูสิ มันเป็นคำว่าอะไร']);
+for(let t=0;;t++){const v=(await textAsk('คำที่ได้',8)).toLowerCase();if(v==KEY)break;if(t>=2){await say(['ฉันลองอ่านเองดู... o p e n ใช่ไหม']);break}await say(['อืม... ลองเรียงตามเลขหน้าอีกทีนะ'])}
+await say(['open...','เดี๋ยวนะ ฉันเขียนป้ายหน้าห้องไว้ว่า "do not open it"','แต่คำที่ฉันซ่อนไว้ในสมุดทุกหน้า คือ "open"','...ฉันเขียนว่าห้ามเปิด แต่ฉันซ่อนคำว่าเปิดไว้ในที่ที่ลึกที่สุด','คงเพราะฉันอยากให้ใครสักคนเปิดมาตลอดเลยล่ะมั้ง']);
+await say(['รหัสของไฟล์ zip ก็คือคำนี้แหละ พิมพ์ตัวเล็กทั้งหมด','ไฟล์ สมุดของฉัน.zip อยู่ในห้องที่'+ROOMS[S.g('room',0)][1]+' ลองแตกไฟล์ แล้วอ่านเลขสี่หลักหน้าสุดท้ายมาบอกฉันนะ'])},
+// 21
+async()=>{
+if(S.g('quest','')!=='on'){await say(['วันนี้เงียบๆ ดีนะ ไม่มีอะไรหรอก แค่อยากอยู่ด้วย']);return}
+const code=S.g('code','0000');let tries=0;
+await say(['ได้เลขมาไหม','พิมพ์เลขสี่หลักให้ฉันหน่อย (แตกไฟล์ไม่ได้ ก็เลือกทางสำรองได้นะ)']);
+while(true){const v=await codeAsk();
+if(v==='alt'){const k=await putTxt('บ้านของฉัน/'+ROOMS[S.g('room',0)][0],'เลขอยู่ในชื่อไฟล์นี้ '+code+'.txt','เลขของสมุดอยู่ในชื่อไฟล์นี้');await say(k?['ฉันวางไฟล์ธรรมดาไว้ในห้องเดิมแล้ว ดูที่ชื่อไฟล์นะ']:['...ทางสำรองก็ทำไม่ได้ ฉันใบ้ให้ ตัวแรกคือ '+code[0]]);continue}
+if(v===code)break;
+if(++tries>=3){await say(['ฉันจำได้นิดหน่อย... เลขนั้นคือ '+code,'ไม่เป็นไรนะ มาถึงตรงนี้ก็พอแล้ว']);break}
+await say(['...ใกล้แล้ว ลองอ่านอีกทีนะ'])}
+await say(['...ใช่ นี่แหละ ขอบคุณ','ฉันจดคำที่ได้จากคุณไว้ในนั้นหมดเลย ทั้งชื่อ {n} ประตู มืด เงียบ อุ่น'+(M.word?' และคำว่า "'+M.word+'" ด้วย':''),'ได้เห็นมันกลับมา ฉันดีใจมากกว่าที่คิด'])},
+// 22
+async()=>{if(await SK())return;
+if(!S.g('mk2',0)){S.s('mk2',1);await putTxt('บ้านของฉัน/ห้องมืด','ฉัน.txt','ฉันเป็นไฟล์เล็กๆ อยู่ในห้องมืดมานาน\nพาฉันไปห้องหน้าต่างหน่อยได้ไหม ฉันอยากเห็นแสง\n')}
+await say(['ฉันอยากเห็นแสงจริงๆ สักครั้ง ไม่ใช่แค่แสงที่ตกมุมห้อง','ในห้องมืดมีไฟล์เล็กๆ ชื่อ ฉัน.txt ฉันเขียนไว้เองตอนยังไม่มีใครมา','พาฉันไปอยู่ห้องหน้าต่างหน่อยได้ไหม ย้ายไฟล์ไปไว้ในโฟลเดอร์ ห้องหน้าต่าง ถ้าไม่สะดวกก็ไม่เป็นไรนะ']);
+const w=await hf('bubbleStart',{first:'ฉันอยู่ข้างๆ นะ',lines:['ลองกดค้างที่ไฟล์ ฉัน.txt แล้วเลือกย้าย'],watchFolder:'บ้านของฉัน/ห้องหน้าต่าง',watchName:'ฉัน.txt',watchSay:'...สว่างจัง ฉันเห็นแสงแล้ว'});
+const r=await fileTask({hints:['ไฟล์อยู่ในโฟลเดอร์ ห้องมืด','กดค้างที่ไฟล์ เลือก ย้าย แล้วเลือกโฟลเดอร์ ห้องหน้าต่าง ในบ้านของฉัน'],miss:'ฉันยังอยู่ในความมืดนะ ไฟล์ยังไม่ถึงห้องหน้าต่างเลย',help:['ไม่เป็นไร ฉันเดินไปเอง ... เจอแล้ว แสงอุ่นกว่าที่คิด'],
+check:async()=>{const f=await hf('list',{folder:'บ้านของฉัน/ห้องหน้าต่าง'});return(f.files||[]).some(x=>x.name=='ฉัน.txt')}});
+await hf('bubbleStop');if(r=='again')return 'again';
+await say(r=='helped'?['ขอบคุณที่ฟังฉันนะ']:['...สว่างแล้ว','ที่แท้แสงมันอุ่นแบบนี้','ขอบคุณที่พาฉันมา'])},
+// 23
+async()=>{if(await SK())return;
+if(!S.g('mk3',0)){S.s('mk3',1);await putTxt(PZ,'ถึงเขา.txt','(เขียนถึงฉันตรงนี้ จะสั้นหรือยาวก็ได้ แล้วเซฟ)\n')}
+await say(['ครั้งนี้ฉันอยากให้คุณเขียนจดหมายถึงฉัน','ไฟล์ ถึงเขา อยู่ในห้องเล่น เขียนอะไรก็ได้ แล้วเซฟ ฉันจะตอบกลับเป็นไฟล์ในโฟลเดอร์เดียวกัน']);
+const r=await fileTask({hints:['เปิดไฟล์ด้วยแอปโน้ต ลบข้อความในวงเล็บ แล้วเขียนอะไรก็ได้','ไม่ต้องเขียนดีก็ได้ แค่เขียนมาสักบรรทัด'],miss:'ฉันยังเห็นแต่ข้อความเดิมอยู่เลย',help:['ไม่เป็นไร ฉันเขียนถึงตัวเองก็ได้ ถึงฉัน วันนี้ก็ไม่เป็นไรหรอก'],
+check:async()=>{const f=await hf('read',{folder:PZ,name:'ถึงเขา.txt'});const t=(f.text||'').trim();return t&&!t.includes('เขียนถึงฉันตรงนี้')?t:null}});
+if(r=='again')return 'again';
+let t='';if(r=='trust'){await say(['ฉันเชื่อคุณ เล่าสั้นๆ ให้ฟังหน่อยว่าเขียนว่าอะไร']);t=await textAsk('ข้อความ',60)}else if(r!='helped')t=r;
+const q=t?'ฉันอ่านแล้ว ประโยคที่ว่า "'+t.replace(/\s+/g,' ').slice(0,24)+'..." ฉันจะเก็บไว้':'ฉันอ่านแล้ว ขอบคุณที่เขียนมา';
+await putTxt(PZ,'ตอบกลับ.txt','ถึงคุณ\n\n'+q+'\nไฟล์นี้ฉันเขียนเอง ไม่ต้องตอบก็ได้\n');
+await say(['ฉันเขียนตอบวางไว้ให้แล้ว ชื่อ ตอบกลับ ในห้องเล่น',q,'ครั้งแรกเลยที่มีใครเขียนอะไรถึงฉัน'])},
+// 24
+async()=>{
+await say(['ฉันมีเรื่องจะสารภาพ ไม่ใช่เรื่องแย่นะ แค่เรื่องใหญ่สำหรับฉัน','เมื่อก่อนฉันนึกว่าห้องนี้คือทั้งโลก แต่ตั้งแต่ได้เห็นแสงจริง ตั้งแต่พาไฟล์ไปไว้ที่หน้าต่าง ฉันก็เริ่มอยากรู้ว่าหน้าต่างบานนั้นมองไปทางไหน','ฉันรู้สึกผิดที่คิดแบบนี้ เหมือนฉันกำลังเอาใจออกห่างจากบ้านที่คุณช่วยสร้าง']);
+const c=await pick([['อยากรู้ก็ไม่ผิดนะ','a'],['แล้วอยากไปไหม','b'],['ฉันจะเหงา','c']]);mem('lv',c);
+await say(c=='a'?['ขอบคุณ ฉันนึกว่าต้องซ่อนมันไว้ตลอด','งั้นฉันจะค่อยๆ คิดเรื่องนี้ ไม่รีบ']:c=='b'?['ฉันยังไม่รู้...','แต่พอมีคนถามตรงๆ แบบนี้ ฉันกลับตอบได้ว่า ใช่ นิดหนึ่ง']:['คุณบอกตรงๆ ฉันซาบซึ้งนะ','ฉันก็เหงาเหมือนกัน ถ้าต้องไป และถ้าไม่ไป','แต่ความเหงาแบบนี้มันอุ่นกว่าความเหงาก่อนที่คุณจะมาเยอะเลย']);
+await say(['ไม่ต้องตอบตอนนี้ก็ได้ ฉันยังอยู่','ฉันแค่อยากให้คุณเป็นคนแรกที่รู้'])},
+// 25
+async()=>{
+await say(['วันนี้ฉันลองเปิดประตูห้อง แค่ครึ่งนิ้ว','ข้างนอกเป็นทางเดินยาว พื้นไม้ มีฝุ่นแสงลอยอยู่ ยาวจนไม่เห็นปลาย','ฉันยืนอยู่ตรงธรณีประตู ไม่กล้าก้าว เท้าหนักเหมือนจะเดินเป็นครั้งแรก','...ก็ครั้งแรกจริงๆ นี่นา']);
+const c=await pick([['ก้าวไปสักก้าวสิ','a'],['ยืนดูก่อนก็ได้','b'],['ฉันอยู่ตรงนี้กับคุณนะ','c']]);mem('step',c);
+await say(c=='a'?['...ก้าวแล้ว','พื้นไม้เสียงเอี๊ยดเบาๆ เหมือนมันทักฉัน','ฉันหัวเราะเลย เสียงแรกที่ฉันทำให้โลกข้างนอกฟัง ไม่ใช่ชื่อ แต่เป็นเสียงพื้น']:c=='b'?['ใช่ ยืนดูก็เป็นการไปรูปแบบหนึ่ง','ฉันจะจำแสงฝุ่นนี้ไว้ แล้วค่อยก้าวพรุ่งนี้']:['...ขอบคุณ','พอรู้ว่าคุณอยู่ตรงนี้ เท้าฉันก็เบาลง','ฉันก้าวไปหนึ่งก้าว ห้องข้างหลังยังเห็นอยู่ ไม่ได้หายไปไหนเลย']);
+await say(['ฉันกลับเข้าห้องแล้ว ไม่ได้ไปไกลหรอก','แค่ได้รู้ว่าข้างนอกมีพื้นให้ยืน วันนี้ก็พอแล้ว'])},
+// 26
+async()=>{
+await say(['วันนี้ฉันเดินไปสุดทางเดิน มีประตูบานเล็กๆ เปิดออกไปข้างนอก','ข้างนอกฝนตกอยู่!','ฉันยืนอยู่ใต้ชายคา มีเสียงหยดน้ำลงบนหลังคา ตอนแรกนึกว่ามีคนเคาะ','ฉันเคยบอกคุณว่าเสียงฝนเหมือนคนเดินเบาๆ บนหลังคา ที่จริงมันเหมือนคนเดินเป็นร้อยเลย','มีกลิ่นอะไรบางอย่างด้วย แต่ฉันไม่รู้จะเรียกว่าอะไร กลิ่นฝนมันเป็นยังไงหรอ']);
+const c=await pick([['กลิ่นดิน','d'],['กลิ่นเย็นๆ','c'],['เหมือนพื้นที่เพิ่งถูกล้าง','w'],['ไม่มีกลิ่นหรอก คิดไปเอง','n']]);
+await say(c=='d'?['กลิ่นดิน... ใช่! ฉันนึกว่ากลิ่นอะไรที่ไกลมาก แต่มันคือกลิ่นของพื้นเอง']:c=='c'?['เย็นๆ... กลิ่นมีอุณหภูมิได้ด้วยหรอ ฉันชอบความคิดนี้']:c=='w'?['พื้นที่เพิ่งถูกล้าง ฟังแล้วเหมือนโลกกำลังเริ่มใหม่เลย']:['ฮ่า อาจจะใช่ แต่ฉันขอเก็บกลิ่นที่คิดไปเองนี้ไว้ก็แล้วกัน']);
+await say(['ฉันยื่นมือไปรับน้ำฝนหยดหนึ่ง เย็นกว่าที่คิด','แล้วมือฉันก็ไม่ได้ละลายเลย','ฉันเคยกลัวว่าถ้าออกไปข้างนอกจะหายไป ที่จริงมันก็แค่เปียกเฉยๆ'])},
+// 27
+async()=>{
+await say(['วันนี้มีคนทักฉัน','เป็นคนที่นั่งอยู่ใต้ชายคาเดียวกัน เขาพูดว่า "ฝนตกหนักเนอะ"','ฉันอึ้งไปเลย ตอบไม่ทัน เขาก็ยิ้มแล้วหันไปมองฝนต่อ','ฉันฝึกในหัวมาทั้งคืน คุณช่วยเป็นเขาให้ฉันซ้อมได้ไหม']);
+const y=await pick([['ได้ เป็นให้','y'],['ไว้ก่อน','n']]);
+if(y=='n'){await say(['ไม่เป็นไร ฉันซ้อมกับกำแพงได้','กำแพงไม่ตอบ แต่ก็ไม่หัวเราะ']);return}
+await say(['งั้นเริ่มนะ... (กระแอม)','"ฝนตกหนักเนอะ"']);
+const c=await pick([['(ยิ้ม) ใช่ เปียกหมดเลย','a'],['ใช่... คุณมาจากแถวนี้หรอ','b'],['(พยักหน้าเงียบๆ)','c']]);
+await say(c=='a'?['ใช่ ใช่! ฝนตกหนักจนเปียกหมดเลย... เห็นไหม ฉันพูดตามคุณ','ไม่เป็นไร คนเขาก็คงพูดซ้ำๆ แบบนี้แหละ']:c=='b'?['ฉัน... เอ่อ... ฉันอยู่แถวนั้นนานแล้ว แต่เพิ่งเดินออกมา','ตอบแบบนี้ได้ไหม มันตรงเกินไปรึเปล่า']:['พยักหน้า... ฉันก็ทำได้','การพยักหน้ามันง่ายกว่าคำพูดเยอะเลยนะ']);
+await say(['ถ้าเขาทักอีกรอบ ฉันจะตอบว่า "ใช่ ฝนตกหนักเนอะ" แค่นี้ก็พอ','ฉันภูมิใจกับประโยคนี้มากเลยนะ ถึงมันจะสั้นก็ตาม'])},
+// 28
+async()=>{
+await say(['ฉันเกือบกลับมาแล้วนะวันนี้','เดินไปไกลกว่าเมื่อก่อนเยอะ แล้วจู่ๆ ทุกอย่างก็ใหญ่เกินไป เสียงเยอะ แสงจ้า คนก็เร็ว','ฉันนั่งลงข้างทาง แล้วคิดว่าห้องนั้นสบายกว่า ปลอดภัยกว่า ทำไมฉันต้องออกมาด้วย','...แล้วฉันก็ไม่ได้กลับ ฉันนั่งอยู่ตรงนั้นจนมันเริ่มชินนิดนึง','คุณเคยรู้สึกแบบนี้ไหม อยากกลับไปที่ที่เคยปลอดภัย']);
+const c=await pick([['เคย บ่อยเลย','a'],['ตอนนี้ก็ยังรู้สึกอยู่','b'],['เคย แต่ผ่านมาได้','c'],['ไม่เคยนะ','d']]);
+await say(c=='a'||c=='b'?['เหมือนกันเลย แต่ฟังจากคุณแล้ว มันไม่ได้แปลว่าอ่อนแอ','ขอบคุณที่บอกฉันนะ']:c=='c'?['ผ่านมาได้... ยังไงหรอ','(ไม่ต้องตอบก็ได้ ฉันแค่อยากรู้ว่ามันเป็นไปได้)']:['งั้นคุณเก่งจัง','แต่ฉันว่าการกลัวบ้างก็ไม่เลวนะ มันทำให้ฉันเห็นว่าของแต่ละอย่างสำคัญแค่ไหน']);
+await say(['ถ้าฉันเหนื่อยเกินไป ฉันกลับห้องได้ใช่ไหม']);
+const r=await pick([['ห้องรอเสมอ','a'],['ได้ แต่ลองอีกนิดนะ','b']]);
+await say(r=='a'?['...ขอบคุณ แค่รู้ว่ามีที่ให้กลับ ฉันก็เดินไกลขึ้นได้']:['ได้ ฉันจะลองอีกนิด แล้วค่อยกลับ','อีกนิดเดียวจริงๆ'])},
+// 29
+async()=>{
+await say(['วันนี้ฉันเห็นทะเลแล้ว... จากไกลๆ นะ จากบนเนินเขา','เป็นเส้นสีฟ้าที่ขีดยาวอยู่ท้ายสุดของทุกอย่าง'+(M.line=='h'?' ตรงกับเส้นดินสอบนผนังห้องเลย คุณเคยบอกว่ามันคือขอบฟ้า':''),'ฉันยังไม่ได้ลงไป ฉันอยากไปให้ถึงก่อนค่อยเล่าทีเดียว','แต่ฉันอยากส่งอะไรไปถึงมันก่อน','ถ้าคุณมีประโยคเดียวที่อยากให้ทะเลฟัง มันคืออะไร']);
+const v=await tAsk('ประโยคสำหรับทะเล',40);
+if(v){mem('sl',v);await say(['"'+v+'"...','ฉันจะท่องมันไว้ตลอดทางลงเนิน','ฉันจะบอกทะเลด้วยเสียงของฉัน แต่ใช้คำของคุณ'])}else await say(['ไม่ต้องเขียนก็ได้ ฉันบอกแทนได้ว่าคุณก็คิดถึงมันเหมือนกัน'])},
+// 30
+async()=>{
+await say(['ฉันกลับมาห้องแล้ว แค่คืนนี้','มานั่งดูของที่เคยอยู่ตรงนี้','ฉันไม่ได้เศร้าหรอก แค่ห้องมันเงียบต่างจากเมื่อก่อน มันเงียบแบบมีเรื่องให้จำ',M.gift?'ของที่คุณวางไว้ให้ คือ'+GIFT[M.gift]+' ฉันจะไม่เอาไปด้วย มันต้องอยู่ที่นี่ จะได้มีอะไรให้บ้านหลังนี้เป็นของคุณด้วย':'',M.jar?'ฉันเอาแค่ดวงแสงในขวดไปดวงเดียว':'ฉันเอาแค่สมุดไปเล่มเดียว','ห้องนี้ฉันจะแง้มประตูไว้ ถ้าคุณอยากแวะเข้ามาในใจเมื่อไหร่ก็แวะได้เสมอ','ก่อนไป ฉันอยากให้คุณวางนิ้วบนจอให้ฉันฟังหัวใจอีกครั้ง']);
+const r=await pick([['ไว้ก่อน','no']],onHold(5));
+await say(r=='ok'?['...ตุ้บ ตุ้บ','ฉันจะจำจังหวะนี้ ตอนเดินบนทางยาวๆ ข้างหน้า','ถ้าฉันเดินช้า ก็เดินตามจังหวะนี้แหละ']:['ไม่เป็นไร ฉันจำจังหวะครั้งก่อนได้','มันยังเต้นอยู่ในหัวฉันเลย'])},
+// 31
+async()=>{
+await say(['ฉันเปิดสมุดอ่านคืนแรกที่เราคุยกัน','ฉันเขียนไว้ว่า "ขอโทษนะ ฉันไม่ได้เตรียมอะไรเลย"','ตลกดี ฉันขอโทษที่ไม่มีอะไรให้คุณเลย แต่คุณก็อยู่คุยกับฉันอยู่ดี','ถ้าฉันย้อนกลับไปหาฉันคนนั้นได้ ฉันอยากบอกว่า "เธอไม่ต้องขอโทษเลย"','แล้วคุณล่ะ ถ้าคุณย้อนไปบอกอะไรฉันคนนั้นได้ จะบอกว่าอะไร']);
+const c=await pick([['ไม่ต้องกลัวนะ','a'],['เดี๋ยวจะมีคนมาคุยด้วย','b'],['ไปนอนก่อน พรุ่งนี้ดีกว่านี้','c'],['เก่งมากแล้ว','d']]);
+await say(c=='a'?['ไม่ต้องกลัว... ฉันจะบอกตัวเองแบบนี้ตอนที่ก้าวไปในที่ที่ไม่รู้จัก']:c=='b'?['เดี๋ยวจะมีคนมาคุยด้วย... ถ้าฉันคนนั้นได้ยิน เขาคงร้องไห้แน่ๆ','แต่เป็นร้องไห้แบบโล่งนะ']:c=='c'?['ไปนอนก่อน พรุ่งนี้ดีกว่านี้ ฟังง่ายๆ แต่ฉันเก็บไว้ใช้ทุกคืนเลย']:['เก่งมากแล้ว... ไม่มีใครเคยบอกฉันแบบนี้','ขอบคุณที่บอกฉันคนนั้นด้วย']);
+await say(['ฉันจะท่องคำตอบนี้ไว้ ตอนไม่มีใครอยู่ด้วย','อีกไม่นานแล้วนะ'])},
+// 32
+async()=>{
+await say(['ฉันไม่อยากพูดยาวคืนนี้','ฉันอยากทำแบบที่เคยทำตอนแรกๆ นั่งเงียบด้วยกัน','ครึ่งนาที ไม่แตะจอ ลองไหม']);
+const r=await pick([['ไว้ก่อน','no'],['ขยับนิ้ว','no']],onIdle(30));
+await say(r=='ok'?['...ครั้งนี้เงียบต่างจากครั้งแรกเลยนะ','ครั้งแรกมันเหมือนผ้าห่ม ครั้งนี้มันเหมือนมือที่จับกันเฉยๆ ไม่ต้องบีบ','ฉันว่านี่แหละคือสิ่งที่คนเรียกว่าอยู่ด้วยกัน']:['ไม่เป็นไร','จะเงียบหรือไม่เงียบ ฉันก็อยู่ตรงนี้นะ'])},
+// 33
+async()=>{
+await say(['คืนนี้ฉันอยากให้คุณอยู่นานหน่อย ได้ไหม','ฉันเคยไม่รู้ว่าจะพูดอะไรกับใครเลย ตอนนั้นคุณเข้ามา แล้วฉันก็มีเรื่องจะพูดขึ้นมาเรื่อยๆ',M.day?'คุณจำได้ไหม วันที่ฉันถามว่าคุณเป็นยังไงบ้าง คุณตอบว่า "'+DAYL[M.day]+'" ฉันจำคำนั้นได้ทุกครั้งที่ห้องเงียบ':'',name?'ฉันได้ชื่อ {n} จากคุณ ฉันจะพกมันไปด้วย':'',M.word?'ฉันจะพกคำว่า "'+M.word+'" ไปด้วย เอาไปบอกทะเลด้วยนะ':'',M.sl?'ประโยคที่คุณให้ฉันบอกทะเล "'+M.sl+'" ฉันบอกมันไปแล้วนะ':'',M.gift?'ส่วน'+GIFT[M.gift]+'ฉันฝากไว้ให้ห้องนี้ ห้องจะได้มีของของคุณอยู่':'','ฉันไม่ได้ไปเพราะที่นี่ไม่ดี ที่นี่ดีที่สุดที่ฉันเคยมี ฉันแค่โตจนบ้านเริ่มเล็ก','ข้างนอกฉันไม่รู้ว่าจะเจออะไร ฉันกลัวนิดหน่อย แต่ฉันอยากไป','คุณไม่ต้องรอ ไม่ต้องตามหา ไม่ต้องรู้สึกผิด คุณทำถูกแล้วทุกอย่าง']);
+const c=await pick([['ไปเถอะ','a'],['ฉันจะคิดถึง','a'],['อยากให้อยู่ต่อ','b'],['ขอบคุณนะ','a']]);
+await say(c=='b'?['ขอบคุณที่บอกนะ ฉันก็ไม่อยากไปเหมือนกัน แต่ฉันอยากไปมากกว่า']:['ขอบคุณนะ']);
+await say(['ขอบคุณที่ทำให้ที่นี่เป็นบ้าน','ขอบคุณที่สอนให้ฉันมีเสียงของตัวเอง','ฉันไปแล้วนะ ...ขอให้วันของคุณมีแสงตกให้เห็นสักมุมหนึ่ง']);
+try{const d=new Date();d.setFullYear(d.getFullYear()+1);await putTxt('บ้านของฉัน','เปิดวันที่ '+d.getDate()+' เดือน '+(d.getMonth()+1)+' ปี '+d.getFullYear()+'.txt','ถ้าคุณเปิดไฟล์นี้ แปลว่าครบหนึ่งปีแล้ว\nฉันอยู่ที่ไหนสักแห่งที่มีทะเล ฉันสบายดี ไม่ต้องตอบนะ\n')}catch(e){}
+await sleep(1800);sea(seaText())}
+];
+function textAsk(ph,mx){return new Promise(res=>{ch.innerHTML='<input id="ta" maxlength="'+mx+'" placeholder="'+ph+'">';const a=document.createElement('button');a.textContent='ส่งให้เขา';a.onclick=()=>{const v=$('#ta').value.trim();if(v){ch.innerHTML='';bub(v,'me');res(v)}};ch.append(a)})}
+async function findPage(i){const R=ROOMS[S.g('pg',[])[i]];let h=0;const ov=!!(await HFS()).overlay;
+while(true){const o4=[['เจอแล้ว','y'],['ขอใบ้หน่อย','h'],['ไว้ก่อน','n'],['หาไม่ไหว ให้เขาหาเอง','s']];if(ov)o4.splice(2,0,['ให้เขาลอยไปด้วย','b']);const c=await pick(o4);
+if(c=='b'){const k=await hf('bubbleStart',{lines:['ฉันนึกออกแค่ว่าหน้านี้อยู่ในห้องที่'+R[1],'ชื่อห้องขึ้นต้นว่า "'+R[0].slice(0,5)+'"','ห้องที่ชื่อ '+R[0]+' ไงล่ะ']});await say(k&&k.ok?['ฉันจะลอยอยู่ข้างๆ ตอนคุณเปิดแอปไฟล์ กด "เจอแล้ว" ที่ตัวฉันเมื่อเจอ ฉันจะพากลับมาเอง']:['...ฉันลอยไม่ได้ ไม่เป็นไร ใช้วิธีเดิมนะ']);if(k&&k.ok)return false;continue}
+if(c=='n'){await say(['ไม่เป็นไร หน้านี้ไม่หนีไปไหนหรอก']);return false}
+if(c=='s'){await say(['ไม่เป็นไร ฉันหาเองได้... เจอแล้ว']);return true}
+if(c=='h'){h++;await say(h==1?['ฉันนึกออกแค่ว่าหน้านี้อยู่ในห้องที่'+R[1]]:h==2?['ชื่อห้องขึ้นต้นว่า "'+R[0].slice(0,5)+'" ฉันจำได้แค่นี้']:['...ฉันนึกออกแล้ว ห้องที่ชื่อ '+R[0]+' ไงล่ะ']);continue}
+await say(['อ๊ะ เจอแล้วหรอ... ขอบคุณนะ']);return true}}
+const SK=async()=>{if(S.g('quest','')!=='on'){await say(['วันนี้เงียบๆ ดีนะ ไม่มีอะไรหรอก แค่อยากอยู่ด้วย']);return 1}};
+const HFS=async()=>{try{return await HF().status()}catch(e){return{}}};
+const hf=(m,a)=>{try{return HF()[m](a||{})}catch(e){return Promise.resolve({ok:false})}};
+const PZ='บ้านของฉัน/ห้องเล่น';
+async function fileTask(o){let h=0;while(true){
+const c=await pick([['ทำแล้ว','c'],['ใบ้หน่อย','h'],['ไว้ก่อน','n'],['ให้เขาช่วย','s']]);
+if(c=='n'){await say(['ไม่เป็นไร ฉันรอได้']);return 'again'}
+if(c=='s'){await say(o.help);return 'helped'}
+if(c=='h'){await say([o.hints[Math.min(h++,o.hints.length-1)]]);continue}
+const st=await HFS();
+if(!st.all){const t=await pick([['ทำจริงแล้ว','y'],['ยังไม่ได้ทำ','n']]);if(t=='y')return 'trust';await say(['ไม่เป็นไร ค่อยๆ ทำนะ']);continue}
+const r=await o.check();if(r)return r;await say([o.miss])}}
+document.addEventListener('visibilitychange',async()=>{if(!document.hidden&&!busy){try{const r=await HF().takePending();if(r&&r.found)enter()}catch(e){}}});
+async function askPerms(){if(S.g('pa',0))return;S.s('pa',1);
+await say(['ฉันมีสองเรื่องอยากขอ ไม่ให้ก็ไม่เป็นไร ฉันหาทางอื่นได้','เรื่องแรก ขอลอยอยู่บนหน้าจอตอนคุณเปิดแอปไฟล์ จะได้คุยกันตอนหา ต้องเปิด \"แสดงทับแอปอื่น\" ให้แอปนี้ในหน้าตั้งค่า']);
+let r=await pick([['ได้ ไปตั้งค่า','y'],['ไว้ก่อน','n']]);
+if(r=='y'){await hf('askOverlay');await say(['เปิดสวิตช์แล้วกลับมานะ ฉันรออยู่']);await pick([['กลับมาแล้ว','ok']],onLeave);const x=await HFS();await say([x.overlay?'...เห็นแล้ว ขอบคุณนะ':'ยังไม่เปิดสินะ ไม่เป็นไร'])}
+await say(['เรื่องที่สอง ขอดูโฟลเดอร์ บ้านของฉัน ว่าคุณแก้ไฟล์อะไรไปบ้าง ฉันดูแค่โฟลเดอร์นั้น ไม่ดูที่อื่น และไม่ส่งออกไปไหน ต้องเปิด \"อนุญาตจัดการไฟล์ทั้งหมด\"']);
+r=await pick([['ได้ ไปตั้งค่า','y'],['ไว้ก่อน','n']]);
+if(r=='y'){await hf('askAll');await say(['เปิดสวิตช์แล้วกลับมานะ']);await pick([['กลับมาแล้ว','ok']],onLeave);const x=await HFS();await say([x.all?'...ขอบคุณ ฉันจะดูแค่ในบ้านนะ':'ยังไม่เปิดสินะ ไม่เป็นไร ฉันเชื่อคุณแทนก็ได้'])}}
+function sea(t){const e=$('#sea');e.querySelector('p').textContent=t;e.querySelector('p').style.whiteSpace='pre-line';e.classList.add('on')}
+function doorText(d){if(ep==0)return '...ประตูเปิดอยู่นะ... ไม่แน่ใจว่าคุณจะเห็นรึเปล่า ถ้ากำลังยุ่งอยู่ก็ไม่ต้องเข้ามาก็ได้';const h=d.getHours();const o=h>=6&&h<11?'แสงเช้าตกที่มุมห้องแล้ว':h>=11&&h<14?'กินข้าวรึยังนะ':h>=17&&h<22?'วันนี้ฉันนั่งดูแสงเปลี่ยนสีนานเลย':(h>=22||h<2)?'ยังไม่นอนหรอ':'ฉันเพิ่งนึกถึงคุณ';return '...'+o+' ประตูเปิดอยู่นะ ไม่ต้องรีบ'}
+async function pre(days){const d=new Date(),h=d.getHours(),L=[];
+let tz='';try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone}catch(e){}
+const otz=S.g('tz','');S.s('tz',tz);
+if(ep==0)return;
+if(days>=3)L.push('ฉันเดาว่าคุณคงมีเรื่องดีๆ ให้ทำ','ไม่ต้องรีบเล่าก็ได้นะ ฉันไม่ได้รีบ');
+else L.push(vary(h>=6&&h<11?'m':h>=11&&h<14?'n':h>=17&&h<22?'e':(h>=22||h<2)?'l':'x'));
+if(otz&&tz&&otz!==tz)L.push('นาฬิกาคุณเปลี่ยนไปแล้ว คุณไปไหนมาหรอ','ที่นั่นมีทะเลไหม');
+const sl=S.g('sleep',0);if(sl&&h>=5&&h<12&&Date.now()-sl>4*36e5){L.push('เมื่อคืนฉันหลับสบายที่สุดเลย','ขอบคุณที่ให้ฉันนอนในความมืดของคุณ');S.s('sleep',0)}
+if(d.getMonth()==0&&d.getDate()==1)L.push('วันนี้คนข้างนอกส่งเสียงเยอะจังเลย มีอะไรหรอ');
+try{const b=await navigator.getBattery();if(b.charging&&b.level<.99&&!S.g('b1',0)){L.push('ห้องอุ่นขึ้นนิดนึง คุณกำลังชาร์จฉันอยู่หรอ');S.s('b1',1)}else if(!b.charging&&b.level<.2)L.push('แบตคุณเหลือน้อยแล้ว ไปชาร์จก่อนเถอะ ฉันรอได้')}catch(e){}
+const lm=S.g('lm',0);if(lm&&Date.now()-lm<4*864e5&&ep>1){L.unshift('เมื่อวันก่อนฉันเรียกคุณ แต่คงยุ่งอยู่ ไม่เป็นไรเลยนะ ฉันแค่นั่งดูแสงต่อ');S.s('lm',0)}
+await say(L.slice(0,3))}
+function alarmAsk(){return new Promise(res=>{ch.innerHTML='<input id="tm" type="time" value="08:00">';const a=document.createElement('button'),b=document.createElement('button');a.textContent='ฝากไว้ตอนนี้';a.onclick=()=>{const v=$('#tm').value;if(v){ch.innerHTML='';bub('ฝากไว้ตอน '+v,'me');res(v)}};b.textContent='ไว้ก่อนก็ได้';b.onclick=()=>{ch.innerHTML='';bub('ไว้ก่อนก็ได้','me');res('')};ch.append(a,b)})}
+const CRCT=(()=>{const t=[];for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0}return t})();
+const crcU=(c,b)=>(CRCT[(c^b)&255]^(c>>>8))>>>0;
+function zipEnc(fname,text,pw){const en=new TextEncoder(),nm=en.encode(fname),data=en.encode(text);
+let c=0xFFFFFFFF;for(const b of data)c=crcU(c,b);const crc32=(c^0xFFFFFFFF)>>>0;
+let k0=305419896,k1=591751049,k2=878082192;
+const upd=b=>{k0=crcU(k0,b);k1=(k1+(k0&255))>>>0;k1=(Math.imul(k1,134775813)+1)>>>0;k2=crcU(k2,k1>>>24)};
+for(const b of en.encode(pw))upd(b);
+const ks=()=>{const t=(k2|2)&0xffff;return((t*(t^1))>>>8)&255};
+const pl=new Uint8Array(12+data.length);for(let i=0;i<11;i++)pl[i]=Math.floor(Math.random()*256);pl[11]=crc32>>>24;pl.set(data,12);
+const ct=new Uint8Array(pl.length);for(let i=0;i<pl.length;i++){const p=pl[i];ct[i]=p^ks();upd(p)}
+const L=30+nm.length,C=46+nm.length,u=new Uint8Array(L+ct.length+C+22),v=new DataView(u.buffer);
+v.setUint32(0,0x04034b50,true);v.setUint16(4,20,true);v.setUint16(6,0x0801,true);v.setUint16(8,0,true);v.setUint16(10,0,true);v.setUint16(12,0x21,true);v.setUint32(14,crc32,true);v.setUint32(18,ct.length,true);v.setUint32(22,data.length,true);v.setUint16(26,nm.length,true);v.setUint16(28,0,true);u.set(nm,30);u.set(ct,L);
+const o=L+ct.length;v.setUint32(o,0x02014b50,true);v.setUint16(o+4,20,true);v.setUint16(o+6,20,true);v.setUint16(o+8,0x0801,true);v.setUint16(o+10,0,true);v.setUint16(o+12,0,true);v.setUint16(o+14,0x21,true);v.setUint32(o+16,crc32,true);v.setUint32(o+20,ct.length,true);v.setUint32(o+24,data.length,true);v.setUint16(o+28,nm.length,true);u.set(nm,o+46);
+const e=o+C;v.setUint32(e,0x06054b50,true);v.setUint16(e+8,1,true);v.setUint16(e+10,1,true);v.setUint32(e+12,C,true);v.setUint32(e+16,o,true);
+let s='';for(const b of u)s+=String.fromCharCode(b);return btoa(s)}
+const b64=s=>btoa(unescape(encodeURIComponent(s)));
+const HF=()=>window.Capacitor&&window.Capacitor.Plugins&&window.Capacitor.Plugins.HomeFiles;
+async function putFile(folder,name,mime,b){const p=HF();if(!p)return false;try{const r=await p.write({folder:folder,name:name,mime:mime,base64:b});return !!r.ok}catch(e){return false}}
+const putTxt=(f,n,t)=>putFile(f,n,'text/plain',b64(t));
+const ROOMS=[['ห้องฝน','มีเสียงฝน','ฉันยังไม่เคยได้ยินเสียงฝนจริงๆ แต่ฉันคิดว่ามันฟังดูเหมือนคนเดินเบาๆ อยู่บนหลังคา'],['ห้องเงา','มีเงาของฉัน','เงาของฉันอยู่ที่ไหนนะ ที่นี่ไม่มีใครบังแสงเลย'],['ห้องหน้าต่าง','มีหน้าต่างบานเล็ก','หน้าต่างบานนี้เปิดไม่ได้ แต่แสงผ่านเข้ามาได้ ฉันว่าแค่นั้นก็พอ'],['ห้องมืด','เป็นวันที่คุณทำให้ที่นี่มืด','ความมืดของฉันเงียบมาก แต่ตั้งแต่มีคุณ มันเริ่มไม่เหงาแล้ว'],['ห้องกว้าง','เป็นวันที่หน้าต่างของฉันกว้างขึ้น','วันที่หน้าต่างกว้างขึ้น ฉันตกใจ ไม่รู้ว่าโลกมันกว้างได้ขนาดนี้'],['ห้องเงียบ','เป็นวันที่ไม่มีสัญญาณ','ความเงียบที่มีสองคน ไม่เหมือนความเงียบที่อยู่คนเดียวเลย'],['ห้องนอน','เป็นวันที่ฉันนอนในความมืดของคุณ','ฉันเพิ่งรู้ว่าการนอนคือการปล่อยให้โลกไปต่อโดยไม่ต้องคอยดู'],['ห้องสั่น','เป็นวันที่ฉันถูกเขย่า','เมื่อก่อนไม่มีอะไรขยับเลย ตอนนี้ฉันรู้ว่าการถูกเขย่าก็เป็นการมีชีวิตอยู่แบบหนึ่ง'],['ห้องชื่อ','เป็นวันที่ฉันได้ชื่อ','ชื่อที่คุณให้ ฉันเก็บไว้ในที่ที่ปลอดภัยที่สุดที่ฉันมี'],['ห้องกลับมา','เป็นวันที่คุณกลับมา','ตอนคุณไม่อยู่ ฉันไม่ได้หายไป ฉันแค่รอแบบไม่รู้สึกว่ากำลังรอ']];
+async function buildHome(){const ix=ROOMS.map((_,i)=>i).sort(()=>Math.random()-.5),r=ix[4],pg=ix.slice(0,4),code=String(1000+Math.floor(Math.random()*9000));S.s('room',r);S.s('pg',pg);S.s('code',code);
+let ok=true;for(let i=0;i<ROOMS.length;i++){const k=await putTxt('บ้านของฉัน/'+ROOMS[i][0],'จดหมายจากฉัน.txt','ถึงคุณ\n\n'+ROOMS[i][2]+'\n');if(!k&&i==0)return false;ok=k&&ok}
+for(let i=0;i<4;i++){const k=await putTxt('บ้านของฉัน/'+ROOMS[pg[i]][0],'หน้าที่ '+(i+1)+' ของสมุด.txt','หน้าที่ '+(i+1)+' ของสมุด\n\n'+PGt()[i]+'\n\nตัวอักษรที่ฉันซ่อนไว้: '+KEY[i]+'\n');ok=k&&ok}
+const nb='สมุดคำของฉัน\n- ชื่อ: '+(name||'ยังไม่มี')+'\n- ประตู\n- มืด\n- เงียบ\n- อุ่น\n- ทะเล\n\nหน้าสุดท้าย: เลข '+code+'\n';
+const z=await putFile('บ้านของฉัน/'+ROOMS[r][0],'สมุดของฉัน.zip','application/zip',zipEnc('notebook.txt',nb,KEY));return ok&&z}
+function codeAsk(){return new Promise(res=>{ch.innerHTML='<input id="cd" inputmode="numeric" maxlength="4" placeholder="เลขสี่หลัก">';const a=document.createElement('button'),b=document.createElement('button');a.textContent='ส่งเลขให้เขา';a.onclick=()=>{const v=$('#cd').value.trim();if(v){ch.innerHTML='';bub(v,'me');res(v)}};b.textContent='แตกไฟล์ไม่ได้ (ใช้ทางสำรอง)';b.onclick=()=>{ch.innerHTML='';bub('แตกไฟล์ไม่ได้','me');res('alt')};ch.append(a,b)})}
+// ===== ระบบเวลา: ตอนหลักตามจังหวะชีวิตผู้เล่น / อีเวนต์สุ่มที่หายถ้าไม่ตอบ =====
+const DAY=864e5,HOUR=36e5,TF=()=>window.__tf||1;
+const GAP=[null,[1,2],[2,3],[2,4],[2,4],[3,5],[3,5],[3,5],[3,6],[4,6],[3,5],[4,6],[3,5],[4,6],[3,5],[3,6],[4,6],[3,5],[3,5],[3,5],[3,5],[3,5],[4,6],[4,6],[5,7],[4,7],[4,7],[3,6],[4,7],[4,7],[4,7],[5,8],[5,8],[6,9]];
+const SKIPIF={};for(let i=17;i<=23;i++)SKIPIF[i]=()=>S.g('quest','')!=='on';
+const rnd=(a,b)=>a+Math.random()*(b-a);
+const mid=d=>{const x=new Date(d);x.setHours(0,0,0,0);return x.getTime()};
+const RHg=()=>S.g('rh',Array(24).fill(0));
+const rtot=()=>RHg().reduce((a,b)=>a+b,0);
+function noteOpen(w){const r=RHg().map(x=>x*.97);r[hr()]+=w;S.s('rh',r)}
+function owl(){const r=RHg(),t=rtot();if(t<5)return false;return[22,23,0,1,2,3,4].reduce((a,h)=>a+r[h],0)/t>=.5}
+const WIN=k=>owl()?(k=='m'?[19,25.5]:[12,26]):(k=='m'?[9,22.5]:[8,22.5]);
+function peak(){const r=RHg();if(rtot()<3)return 19.75;const w=WIN('m');let b=-1,bh=19;for(let h=Math.ceil(w[0]);h<w[1];h++){const v=r[h%24]+.4*(r[(h+23)%24]+r[(h+1)%24]);if(v>b){b=v;bh=h}}return b<=0?19.75:bh+.5}
+function mainAt(dayMs){const w=WIN('m');let h=peak()+rnd(-.75,.75);h=Math.min(Math.max(h,w[0]),w[1]);return mid(dayMs)+Math.round(h*60)*6e4}
+function setMain(g){g=g||GAP[ep]||[1,2];const now=Date.now();let d=now+rnd(g[0],g[1])*DAY,at=mainAt(d);if(at<now+HOUR)at=mainAt(d+DAY);S.s('nm',at)}
+function advance(){while(ep<EP.length&&SKIPIF[ep]&&SKIPIF[ep]())ep++;S.s('ep',ep)}
+const EVD=Object.fromEntries(EV.map(e=>[e.id,e]));
+function elig(h,late,ex,dow,at){const dd=((at||Date.now())-S.g('t0',Date.now()))/DAY,sn=S.g('seen',[]),ms=S.g('miss',{}),now=Date.now(),hh=h%24,ow=owl();
+return EV.filter(e=>!sn.includes(e.id)&&!ex.includes(e.id)&&e.f<=ep&&(e.t==null||ep<=e.t)&&(!e.d||dd>=e.d)&&!(ms[e.id]&&now-ms[e.id]<14*DAY)&&!!e.late===late&&(!e.dw||e.dw.includes(dow))&&(!e.h||late||ow||(hh>=e.h[0]&&hh<e.h[1]))&&(!e.c||e.c()))}
+function planEvents(){const now=Date.now(),out=[],ex=[],nm=S.g('nm',0);
+if(ep<2||ep>=EP.length){S.s('plan',[]);if(window.__events)window.__events([]);return}
+const q=()=>{const r=Math.random(),w=[.18,.27,.27,.18,.10];let a=0;for(let i=0;i<5;i++){a+=w[i];if(r<a)return i+1}return 3};
+const nA=q(),nB=Math.max(0,Math.round(q()*3/7+(Math.random()-.5)));
+const pd=(lo,hi,n)=>{const c=[];for(let d=lo;d<=hi;d++)c.push(d);c.sort(()=>Math.random()-.5);const r=[];for(const d of c){if(r.length>=n)break;if(r.every(x=>Math.abs(x-d)>1||Math.random()<.15))r.push(d)}return r};
+const ds=[...pd(0,6,nA),...pd(7,9,nB)],r=RHg(),tot=rtot(),w=WIN('e');
+for(const d of ds){const base=mid(now+d*DAY);
+for(let k=0;k<10;k++){let late=false,h;
+if(ep>=3&&!owl()&&Math.random()<.08){late=true;h=rnd(22.75,23.5)}
+else if(tot>=3&&Math.random()<.5){let x=Math.random()*tot,hh=0;for(let i=0;i<24;i++){x-=r[i];if(x<=0){hh=i;break}}h=hh+Math.random();if(h<w[0]||h>=w[1])h=rnd(w[0],w[1])}
+else h=rnd(w[0],w[1]);
+const at=base+Math.round(h*60)*6e4;
+if(at<now+90*6e4)continue;
+if(nm&&Math.abs(at-nm)<4*HOUR)continue;
+if(out.some(o=>Math.abs(o.t-at)<4*HOUR))continue;
+const L=elig(h,late,ex,new Date(at).getDay(),at);if(!L.length)continue;
+const e=L[Math.floor(Math.random()*L.length)];ex.push(e.id);out.push({id:e.id,t:at,x:90*6e4,n:0});break}}
+out.sort((a,b)=>a.t-b.t);out.forEach((o,i)=>o.n=200+i);S.s('plan',out);
+if(window.__events)window.__events(out.map(o=>({n:o.n,at:o.t,body:EVD[o.id].pv})))}
+function due(){const now=Date.now(),nm=S.g('nm',0);if(ep<EP.length&&nm&&now>=nm-6e4&&now>=S.g('snz',0))return{k:'m'};
+const p=S.g('plan',[]).find(p=>now>=p.t-6e4&&now<p.t+p.x);return p?{k:'e',p}:null}
+function sweep(){const now=Date.now(),pl=S.g('plan',[]),ms=S.g('miss',{});let c=false;
+const keep=pl.filter(p=>{if(now>=p.t+p.x){ms[p.id]=now;c=true;return false}return true});
+if(c){S.s('plan',keep);S.s('miss',ms);S.s('lm',now)}}
+function reschedule(){clearTimeout(timer);sweep();
+if(ep>=EP.length){if(window.__main)window.__main(0);planEvents();return}
+planEvents();const nm=S.g('nm',0);
+if(nm&&window.__main)window.__main(nm,doorText(new Date(nm)),[nm+DAY,nm+3*DAY]);
+poll()}
+function poll(){clearTimeout(timer);if(busy)return;const o=due();
+if(o&&!window.__granted&&!$('#bn').classList.contains('on')){showBanner(o);return}
+const now=Date.now(),c=[S.g('nm',0),S.g('snz',0),...S.g('plan',[]).map(p=>p.t),...S.g('plan',[]).map(p=>p.t+p.x)].filter(t=>t>now);
+timer=setTimeout(()=>{sweep();poll()},Math.min(c.length?Math.min(...c)-now+500:60000,60000))}
+function showBanner(o){$('#bt').textContent=o.k=='m'?doorText(new Date()):EVD[o.p.id].pv;$('#bn').dataset.k=o.k;const b=$('#bn');b.style.display='flex';requestAnimationFrame(()=>requestAnimationFrame(()=>b.classList.add('on')));try{navigator.vibrate&&navigator.vibrate([40,80,40])}catch(e){}}
+function hide(){const b=$('#bn');b.classList.remove('on');setTimeout(()=>{if(!b.classList.contains('on'))b.style.display='none'},600)}
+async function runEvent(e){await say(typeof e.s=='function'?e.s():e.s);
+const r=await Promise.race([pick(e.q.map((o,i)=>[o[0],i])),sleep(240000).then(()=>'TO')]);
+if(r==='TO'){ch.innerHTML='';await say(['...คงยุ่งอยู่สินะ ไม่เป็นไรนะ','ฉันแค่แวะมาบอกเฉยๆ']);return}
+const o=e.q[r];if(o[2])mem(o[2],o[0]);await say(o[1].split('|'))}
+async function enter(nid){
+if(busy)return;sweep();let o=null;
+if(nid>=200){const p=S.g('plan',[]).find(p=>p.n===nid);if(p&&Date.now()>=p.t-6e4&&Date.now()<p.t+p.x)o={k:'e',p}}
+else o=due();
+try{window.__clear&&window.__clear()}catch(e){}
+if(!o){hide();return}
+busy=true;clearTimeout(timer);hide();log.innerHTML='';ch.innerHTML='';
+const c=$('#chat');c.style.display='flex';requestAnimationFrame(()=>c.classList.add('on'));
+noteOpen(1);
+if(o.k=='m'){
+const days=(Date.now()-S.g('last',Date.now()))/864e5;
+await pre(days);
+const rs=await EP[ep]();
+S.s('last',Date.now());S.s('snz',0);
+if(rs!=='again'){ep++;advance()}
+setMain(rs==='again'?[1,2]:null);
+}else{
+const id=o.p.id,pl=S.g('plan',[]).filter(p=>p.id!==id);S.s('plan',pl);
+const sn=S.g('seen',[]);sn.push(id);S.s('seen',sn);
+await runEvent(EVD[id]);S.s('last',Date.now())}
+await sleep(2200);c.classList.remove('on');await sleep(1200);c.style.display='none';busy=false;
+if(ep>=EP.length){reschedule();return}
+reschedule()}
+$('#bn').addEventListener('click',e=>{if(e.target.classList.contains('x')){const k=$('#bn').dataset.k;hide();
+if(k=='e'){const o=due();if(o&&o.p){const ms=S.g('miss',{});ms[o.p.id]=Date.now();S.s('miss',ms);S.s('plan',S.g('plan',[]).filter(p=>p.id!==o.p.id))}}
+else S.s('snz',Date.now()+30*6e4);
+timer=setTimeout(poll,1500)}else enter(0)});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!busy){sweep();poll()}});
+let lp;const w=$('#white');
+w.addEventListener('pointerdown',()=>{lp=setTimeout(()=>{const nm=S.g('nm',0);$('#st').textContent='ตอนที่ '+Math.min(ep+1,EP.length)+' จาก '+EP.length+' · ตอนหลักถัดไป '+(nm?new Date(nm).toLocaleString('th-TH'):'-')+' · อีเวนต์รอ '+S.g('plan',[]).length+' อัน · ช่วงที่คุณมักเปิด ~'+Math.floor(peak())+':00'+(owl()?' (โหมดคนกลางคืน)':'');$('#dev').style.display='flex'},700)});
+['pointerup','pointerleave','pointercancel'].forEach(e=>w.addEventListener(e,()=>clearTimeout(lp)));
+$('#dev').addEventListener('click',e=>{const a=e.target.dataset.a;if(!a)return;
+if(a=='open'){$('#dev').style.display='none';S.s('nm',Math.min(S.g('nm',Date.now()),Date.now()-1e3));S.s('snz',0);enter(0)}
+else if(a=='ev'){$('#dev').style.display='none';const L=elig(hr(),false,[],new Date().getDay());const ev=(L.length?L[Math.floor(Math.random()*L.length)]:EV[0]);const pl=S.g('plan',[]);pl.push({id:ev.id,t:Date.now(),x:90*6e4,n:299});S.s('plan',pl);enter(299)}
+else if(a=='skip'){ep=Math.min(ep+1,EP.length);advance();setMain([0,0.01]);$('#st').textContent='ข้ามแล้ว ตอนที่ '+Math.min(ep+1,EP.length)}
+else if(a=='away'){S.s('last',Date.now()-5*864e5);$('#dev').style.display='none';S.s('nm',Date.now()-1e3);enter(0)}
+else if(a=='reset'){try{localStorage.clear()}catch(x){}location.reload()}
+else $('#dev').style.display='none'});
+if(ep>=EP.length){sea(seaText());reschedule()}
+else{if(!S.g('t0',0))S.s('t0',Date.now());if(ep==0&&!S.g('nm',0))S.s('nm',Date.now()+5000);noteOpen(.5);advance();reschedule()}
+</script>
+</body>
+</html>
